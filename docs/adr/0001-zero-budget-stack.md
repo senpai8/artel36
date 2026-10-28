@@ -1,29 +1,26 @@
 # ADR-0001 — Стек под бесплатный российский хостинг
 
 **Дата:** 2026-10-28  
-**Статус:** предложено к принятию в архитектурном PR.
+**Статус:** принят в main при слиянии PR #1; ограничение доступности Free-хостинга остаётся открытым.
 
 ## Контекст
-Изначально предложены Next.js + FastAPI + PostgreSQL + VPS. После ответов заказчика появились жесткие требования: **0 ₽**, публичная доступность, российское размещение заявки, email и Telegram уведомления. У обычного бесплатного shared hosting нет постоянно работающих Node/Python процессов и PostgreSQL.
+Изначально предложены Next.js + FastAPI + PostgreSQL + VPS. После ответов заказчика появились ограничения: **0 ₽**, публичная доступность, российское размещение сайта и ПД из форм, email + Telegram уведомления. Для Next.js server + Python API обычно нужен always-on runtime, не предоставляемый типовым free shared-hosting.
 
 ## Решение
-Astro/TypeScript со статическим HTML для SEO и скорости; PHP 8.x как REST API; MySQL/MariaDB для заявок; сборка frontend локально/CI, PHP исполняется на российском shared-hosting. Два облачных агента по слоям, локальный QA независим. Интеграция по `/api/v1` в одном origin.
+Astro/TypeScript генерирует SEO-доступный статический HTML; PHP 8.x обслуживает REST API, MySQL/MariaDB — заявки, SMTP РФ + Telegram Bot API доставляют уведомления по outbox. Фронтенд/бэкенд на одном origin. В production размещаем Astro dist и PHP на российском shared-hosting. Два облачных агента по разным слоям, локальный QA независимо.
 
-## Варианты
-- Next.js + FastAPI + PostgreSQL на VPS: удобен для сложного проекта, но не укладывается в безусловно бесплатный hosting.
-- GitHub Pages: бесплатный статический frontend, но без безопасного серверного хранения заявок; размещение за пределами РФ не решает STAR-01.
-- Beget Free: PHP/MySQL, но официально запрещена отправка писем и внешние TCP-соединения за пределами порта 80; не подходит под оба канала уведомлений.
-- HostiMan Free: возможно PHP/MySQL, SMTP; нужна верификация и подтверждение HTTPS/SSL и доступа к Telegram API.
+## Альтернативы
+- Next.js + FastAPI + PostgreSQL на VPS: удобен для сложного проекта, но не гарантированно бесплатен.
+- GitHub Pages: хорошо для **preview без формы**, но не запускает PHP/MySQL и не подтверждает хранение заявок в РФ. На GitHub Free репозиторий должен быть публичным для Pages.
+- Beget Free: PHP/MySQL, но официальные условия https://beget.com/ru/rulesfree запрещают отправлять письма и исходящие TCP-запросы кроме порта 80 — не подходит для готовой формы+уведомлений.
+- HostiMan Free: заявляет PHP+MySQL, cron и бесплатный SSL, но фактическую выдачу TLS, исходящий SMTP и Telegram, площадку DB/backup и требования верификации надо подтвердить на конкретном аккаунте.
 
 ## Последствия
-+ Выполнимая недорогая архитектура, можно собрать SEO-friendly HTML без серверного Node runtime.
-+ Настоящая БД и формы, два независимых агента.
-− Требуется собственная защищенная PHP реализация, а не FastAPI.
-− Доступность/HTTPS/Telegram при нулевой цене зависят от конкретного провайдера. При невозможности обеспечить HTTPS или требуемые уведомления на Free — задокументировать ограничение; не обходить требования ценой безопасности.
++ Минимум инфраструктурных затрат, хороший SEO HTML, простая переносимость, рабочий backend без постоянно работающего Python/Node.
+− PHP и shared-hosting требуют аккуратной безопасности, outbox + cron и проверки ограничений хостера.
+− Нулевой бюджет, HTTPS, SMTP, Telegram, российская локация не гарантированы одновременно. **Не обходить** ограничения путем передачи ПД на зарубежные сервисы или работы формы по HTTP.
 
-## Источники для проверки при деплое
+## Источники проверки
 - https://hostiman.ru/free-hosting
-- https://my.hostiman.ru/knowledge/12/6-limity-tarifov-khostinga
-- https://my.hostiman.ru/knowledge/5/4-politika-verifikatsii-kliyenta
 - https://beget.com/ru/rulesfree
-- https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+- https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages
