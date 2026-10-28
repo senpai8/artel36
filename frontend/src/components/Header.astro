@@ -1,0 +1,18 @@
+---
+const links = [['about', 'О мастерской'], ['catalog', 'Ассортимент'], ['approach', 'Подход'], ['faq', 'Вопросы'], ['contact', 'Связаться']];
+---
+<a class="skip-link" href="#main">Перейти к содержимому</a>
+<header class="header">
+  <div class="container header-inner">
+    <a class="brand" href="/" aria-label="АРТЕЛЬ 36 — главная">
+      <span class="brand-mark" aria-hidden="true">36</span>
+      <span><strong>АРТЕЛЬ</strong><small>КОЛБАСНАЯ МАСТЕРСКАЯ</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="navigation" hidden>Меню <span aria-hidden="true">☰</span></button>
+    <nav id="navigation" aria-label="Основная навигация">
+      {links.map(([id, label]) => <a href={`/#${id}`}>{label}</a>)}
+    </nav>
+    <a class="header-cta" href="/#contact">Задать вопрос <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<script src="../scripts/navigation.ts"></script>

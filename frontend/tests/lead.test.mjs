@@ -1,0 +1,57 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  validateLead,
+  errorMessage,
+  consentVersion,
+} from "../src/lib/lead.mjs";
+import { productionOrigin } from "../src/lib/site.mjs";
+const valid = {
+  name: "Тест",
+  phone: "+79990000000",
+  message: "",
+  consent: true,
+};
+test("contract boundaries and independent consent", () => {
+  assert.deepEqual(validateLead(valid), {});
+  for (const name of ["", "А", "А".repeat(81), "  "])
+    assert.ok(validateLead({ ...valid, name }).name);
+  assert.deepEqual(
+    validateLead({ ...valid, name: "А".repeat(80), message: "я".repeat(1000) }),
+    {},
+  );
+  assert.ok(validateLead({ ...valid, message: "я".repeat(1001) }).message);
+  for (const phone of [
+    "abc1234",
+    "-------",
+    "123456",
+    "+".repeat(25),
+    "1234567<script>",
+  ])
+    assert.ok(validateLead({ ...valid, phone }).phone);
+  assert.deepEqual(validateLead({ ...valid, phone: "+7 (999) 000-00-00" }), {});
+  assert.ok(validateLead({ ...valid, consent: false }).consent);
+  assert.equal(consentVersion, "v1");
+});
+test("all API failures yield a safe error, never success", () => {
+  for (const code of [200, 204, 400, 403, 404, 415, 422, 429, 500, 503]) {
+    assert.equal(typeof errorMessage(code), "string");
+    assert.doesNotMatch(errorMessage(code), /сохранён|успешно|SQL|exception/i);
+  }
+});
+test("canonical origin is opt-in and rejects placeholders and insecure URLs", () => {
+  assert.equal(productionOrigin(""), undefined);
+  for (const origin of [
+    "http://artel36.ru",
+    "https://localhost",
+    "https://127.0.0.1",
+    "https://example.com",
+    "https://artel36.test",
+    "https://artel36.ru/path",
+    "https://user:pass@artel36.ru",
+    "https://artel36.ru/?secret=1",
+  ])
+    assert.throws(() => productionOrigin(origin));
+  // Syntactic fixture only; this is not a claimed production domain.
+  assert.equal(productionOrigin("https://artel36.ru/"), "https://artel36.ru");
+});

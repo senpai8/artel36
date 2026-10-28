@@ -1,0 +1,24 @@
+---
+import { products } from '../lib/catalog';
+---
+<section id="contact" class="contact section">
+  <div class="container contact-grid">
+    <div class="contact-copy reveal"><p class="eyebrow">05 / Начнём с разговора</p><h2>Хороший вопрос —<br/><em>начало знакомства.</em></h2><p>Выберите позицию из каталога или расскажите, что вам интересно в нашей концепции.</p><div class="contact-note"><span aria-hidden="true">↗</span><p>Сейчас форма доступна только для локальных тестов. Не вводите реальные имя, телефон или другие персональные данные.</p></div></div>
+    <form id="lead-form" class="lead-form" aria-describedby="form-notice" novalidate>
+      <p id="form-notice" class="form-notice">Тестовая обратная связь · без заказов и оплаты</p>
+      <fieldset id="lead-fields">
+        <legend class="sr-only">Ваш вопрос мастерской</legend>
+        <div class="form-row"><div class="field"><label for="name">Имя <span aria-hidden="true">*</span></label><input disabled id="name" name="name" required minlength="2" maxlength="80" autocomplete="off" placeholder="Тест" aria-describedby="name-error"/><span id="name-error" class="field-error"></span></div>
+        <div class="field"><label for="phone">Телефон <span aria-hidden="true">*</span></label><input disabled id="phone" name="phone" type="tel" required minlength="7" maxlength="24" autocomplete="off" inputmode="tel" placeholder="Только тестовый номер" aria-describedby="phone-error"/><span id="phone-error" class="field-error"></span></div></div>
+        <div class="field"><label for="product">О чём хотите спросить? <span class="optional">Необязательно</span></label><select disabled id="product" name="product_slug"><option value="">О мастерской в целом</option>{products.map(p => <option value={p.slug}>{p.name}</option>)}</select></div>
+        <div class="field"><label for="message">Ваш вопрос <span class="optional">Необязательно</span></label><textarea disabled id="message" name="message" rows="3" maxlength="1000" placeholder="Что вам хотелось бы узнать?" aria-describedby="message-error"></textarea><span id="message-error" class="field-error"></span></div>
+        <div class="honeypot" aria-hidden="true"><label for="website">Оставьте поле пустым</label><input disabled id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+        <div class="consent-field"><input disabled id="consent" name="consent" type="checkbox" required aria-describedby="consent-error"/><label for="consent">Даю отдельное <a href="/consent/">согласие на обработку данных</a> (черновик v1). <a href="/privacy/">Политика конфиденциальности</a>.</label></div><span id="consent-error" class="field-error"></span>
+        <button disabled class="button button-wine submit-button" type="submit">Отправить вопрос <span aria-hidden="true">↗</span></button>
+      </fieldset>
+      <p id="form-status" class="form-status" role="status" aria-live="polite" tabindex="-1">Публичная отправка закрыта: документы оператора ещё не заполнены.</p>
+      <noscript><p>Для тестовой отправки нужен JavaScript. Без него данные не отправляются.</p></noscript>
+    </form>
+  </div>
+</section>
+<script src="../scripts/lead-form.ts"></script>
