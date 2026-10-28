@@ -9,7 +9,7 @@
 - GitHub Issues: #2 cloud frontend, #3 cloud backend, #4 локальный QA, #5 deployment/блокеры.
 
 ## На review / ещё не слито
-- PR #2: расширенные ready-to-run промпты frontend/backend, генерация 1 hero + 8 товарных изображений + OG (опционально), план следующего этапа. **Не запускать агентов от ветки PR #2; дождаться его merge в main.**
+- PR #6: расширенные ready-to-run промпты frontend/backend, генерация 1 hero + 8 товарных изображений + OG (опционально), план следующего этапа. **Не запускать агентов от ветки PR #6; дождаться его merge в main.**
 
 ## Не реализовано
 - Реально работающий Astro frontend, изображения, production SEO, PHP API, PostgreSQL не используется (целевая БД **MySQL**), отправка email и Telegram, Docker/локальная интеграция, тесты браузера, публикация по HTTPS.
@@ -18,8 +18,8 @@
 - Нет презентации конкурентов и итогового production-review.
 
 ## Следующие действия
-1. Принять PR #2, зафиксировать общий набор промптов.
-2. В **двух независимых облачных задачах Codex**, после merge PR #2, стартовать `docs/prompts/FRONTEND_AGENT.md` и `docs/prompts/BACKEND_AGENT.md` от новой main (Issue #2 и Issue #3).
+1. Принять PR #6, зафиксировать общий набор промптов.
+2. В **двух независимых облачных задачах Codex**, после merge PR #6, стартовать `docs/prompts/FRONTEND_AGENT.md` и `docs/prompts/BACKEND_AGENT.md` от новой main (Issue #2 и Issue #3).
 3. Отдельно сгенерировать изображения по `docs/prompts/IMAGE_GENERATION.md`; передать оптимизированные WebP через PR frontend или отдельный media PR.
 4. Параллельно выяснить Free хостинг/HTTPS/SMTP/TG/РФ (Issue #5). Не вводить реальные ПД до решения юридических/хостинговых блокеров.
 5. После code PR провести review и merge, затем локальный агент по Issue #4 и `docs/prompts/QA_AGENT.md`.
