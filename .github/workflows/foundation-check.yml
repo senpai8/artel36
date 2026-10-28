@@ -1,0 +1,44 @@
+name: Foundation checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  docs-and-contracts:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate architecture files and JSON
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json
+
+          required = [
+              "AGENTS.md", "PROJECT_STATUS.md", "docs/PRODUCT_BRIEF.md",
+              "docs/ARCHITECTURE.md", "docs/REQUIREMENTS.md",
+              "docs/API_CONTRACT.md", "docs/DESIGN_SYSTEM.md",
+              "docs/SEO_GEO.md", "docs/DEPLOYMENT.md",
+              "docs/LEGAL_CHECKLIST.md", "docs/TEST_PLAN.md",
+              "contracts/products.json", "contracts/lead-request.schema.json",
+              "backend/database/schema.sql",
+          ]
+          missing = [path for path in required if not Path(path).is_file()]
+          if missing:
+              raise SystemExit(f"Missing required files: {missing}")
+          products = json.loads(Path("contracts/products.json").read_text(encoding="utf-8"))
+          schema = json.loads(Path("contracts/lead-request.schema.json").read_text(encoding="utf-8"))
+          assert len(products) == 8, "Expected exactly 8 sample products"
+          slugs = [p["slug"] for p in products]
+          assert len(set(slugs)) == len(slugs), "Duplicate slugs"
+          for p in products:
+              assert all(p.get(key) for key in ("slug", "name", "category", "tagline", "ingredients", "image", "alt"))
+          assert set(slugs) == set(schema["properties"]["product_slug"]["enum"]) - {None}
+          assert schema["properties"]["consent"]["const"] is True
+          assert schema["properties"]["consent_version"]["const"] == "v1"
+          print("Contracts and docs baseline: OK")
+          PY
