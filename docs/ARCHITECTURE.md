@@ -4,7 +4,7 @@
 Под нулевой бюджет и российский shared-hosting: frontend Astro + TypeScript, генерирующий статический HTML/CSS/JS; backend PHP 8.x на том же origin; MySQL/MariaDB у того же хостера. Не SSR Node, не always-on Python, не Next.js server runtime. ADR-0001.
 
 ### Контейнеры
-\`\`\`mermaid
+```mermaid
 flowchart LR
   U[Посетитель] -->|HTTPS| W[Российский веб-хостинг]
   W --> S[Astro static assets]
@@ -13,7 +13,7 @@ flowchart LR
   A --> E[SMTP-провайдер РФ]
   A --> T[Telegram Bot API: ID заявки без ПД]
   CRON[Планировщик cron] -->|повтор уведомлений| A
-\`\`\`
+```
 
 ## Поток заявки
 1. Frontend отдает статически собранную страницу с доступной формой.

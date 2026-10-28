@@ -7,7 +7,7 @@
 Изначально предложены Next.js + FastAPI + PostgreSQL + VPS. После ответов заказчика появились жесткие требования: **0 ₽**, публичная доступность, российское размещение заявки, email и Telegram уведомления. У обычного бесплатного shared hosting нет постоянно работающих Node/Python процессов и PostgreSQL.
 
 ## Решение
-Astro/TypeScript со статическим HTML для SEO и скорости; PHP 8.x как REST API; MySQL/MariaDB для заявок; сборка frontend локально/CI, PHP исполняется на российском shared-hosting. Два облачных агента по слоям, локальный QA независим. Интеграция по \`/api/v1\` в одном origin.
+Astro/TypeScript со статическим HTML для SEO и скорости; PHP 8.x как REST API; MySQL/MariaDB для заявок; сборка frontend локально/CI, PHP исполняется на российском shared-hosting. Два облачных агента по слоям, локальный QA независим. Интеграция по `/api/v1` в одном origin.
 
 ## Варианты
 - Next.js + FastAPI + PostgreSQL на VPS: удобен для сложного проекта, но не укладывается в безусловно бесплатный hosting.
