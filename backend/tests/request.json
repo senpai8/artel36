@@ -1,0 +1,9 @@
+{
+  "name": "Тестовый посетитель",
+  "phone": "+1 202 555 0100",
+  "product_slug": "doktor-arteli",
+  "message": "Синтетическая заявка; не звонить",
+  "consent": true,
+  "consent_version": "v1",
+  "website": ""
+}
