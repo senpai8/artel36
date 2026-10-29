@@ -6,7 +6,7 @@ const isPlaceholder = product.artwork.endsWith('.svg');
 ---
 <article class="product-card reveal" id={product.slug}>
   <div class="product-art">
-    <img src={product.artwork} alt={isPlaceholder ? `Условная иллюстрация-заглушка: ${product.name}` : product.alt} width="480" height="560" loading="lazy" decoding="async" />
+    <img src={product.artwork} alt={isPlaceholder ? `Условная иллюстрация-заглушка: ${product.name}` : product.alt} width={isPlaceholder ? 480 : ["doktor-arteli", "okhotnichi-nochi"].includes(product.slug) ? 960 : 1122} height={isPlaceholder ? 560 : ["doktor-arteli", "okhotnichi-nochi"].includes(product.slug) ? 1200 : 1402} loading="lazy" decoding="async" />
     <span class="product-index" aria-hidden="true">{String(index + 1).padStart(2, '0')} / 08</span>
     {isPlaceholder && <span class="art-label">Эскиз продукта</span>}
   </div>

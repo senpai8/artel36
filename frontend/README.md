@@ -25,7 +25,7 @@ npm run preview
 
 ## Совместная работа с настоящим backend
 
-Backend в базовом main ещё не реализован. Frontend **не содержит API-заглушки**. После его реализации запустите PHP/MySQL по `backend/README.md`, обеспечив доступность `http://127.0.0.1:8080/api/v1/health` и POST `/api/v1/leads`.
+Backend разрабатывается отдельно в PR #8. Frontend **не содержит API-заглушки**. После его реализации запустите PHP/MySQL по `backend/README.md`, обеспечив доступность `http://127.0.0.1:8080/api/v1/health` и POST `/api/v1/leads`.
 
 Создайте локальный `.env`:
 
@@ -43,7 +43,7 @@ cp .env.example .env
 npm run dev
 ```
 
-В шаблоне `API_PROXY_TARGET=http://127.0.0.1:8080`. Vite проксирует только `/api/v1` на локальный backend; браузер отправляет same-origin `fetch('/api/v1/leads')`. Origin сохраняется (`changeOrigin: false`); сервер должен разрешать **конкретный** адрес frontend `http://localhost:4321` (или `http://127.0.0.1:4321`, если он используется) в своей локальной Origin-проверке. Не добавляйте `Access-Control-Allow-Origin: *`, не отключайте серверную проверку Origin. Параметр proxy намеренно ограничен loopback HTTP с явным портом. Он используется в dev, а не создаёт API в статической сборке.
+В шаблоне `API_PROXY_TARGET=http://127.0.0.1:8080`. Vite проксирует только `/api/v1` на локальный backend; браузер отправляет same-origin `fetch('/api/v1/leads')`. Origin сохраняется (`changeOrigin: false`); задайте в backend `APP_ORIGIN=http://localhost:4321`; сервер должен разрешать **конкретный** адрес frontend `http://localhost:4321` (или `http://127.0.0.1:4321`, если он используется) в своей локальной Origin-проверке. Не добавляйте `Access-Control-Allow-Origin: *`, не отключайте серверную проверку Origin. Параметр proxy намеренно ограничен loopback HTTP с явным портом. Он используется в dev, а не создаёт API в статической сборке.
 
 Синтетическая заявка: имя `Тест`, номер `+79990000000`, выбранный slug или `null`, пустой комментарий, отдельная галочка. Это fixture, не реальный контакт. Успех только после HTTP 201 с JSON `status: accepted` и непустым `id`. Проверить реальную запись в MySQL, SMTP и обезличенный Telegram должен интеграционный QA после backend PR.
 
@@ -86,9 +86,22 @@ PLAYWRIGHT_BASE_URL=http://127.0.0.1:4321 npm run test:e2e
 
 ## Изображения
 
+Подключены 10 переданных WebP без перекодирования: hero 1920×1080, OG 1733×908 и восемь товаров. Имена с `(1)` и опечатками приведены к slug из контракта (см. qa/MEDIA_SHA256.json). Автоподстановка по slug сохранена. OG выбирает WebP при наличии, PNG остаётся резервным. Товарные фотографии показываются в 4:5 на всех ширинах; hero использует `object-position: 80% center`. Визуальная приемка нового кропа ожидает доступного браузера.
+
+
 `public/images/hero.svg` и восемь `public/images/products/<slug>.svg` — оригинальные локальные векторные заглушки, созданные для проекта. Они явно названы эскизами; это не фотографии реальных товаров. Шрифты — системные Georgia/Times New Roman и Arial/Helvetica, дополнительных font-файлов и лицензируемых сторонних ассетов нет.
 
-Для замены положите `public/images/hero.webp` и `public/images/products/<slug>.webp` согласно `docs/CONTENT_AND_MEDIA.md`, затем пересоберите. Импорт каталога и имена API не меняются. Hero — широкая композиция с допустимым мобильным кропом; карточки используют 4:5 / object-fit cover. Размеры и lazy loading уже заданы. Проверьте актуальность alt после передачи изображений. `og-artel36.png` (1200×630) — готовая растровая social-карточка; её SVG-исходник рядом. PNG можно пересоздать: `node --input-type=module -e "import sharp from 'sharp'; await sharp('public/images/og-artel36.svg').png().toFile('public/images/og-artel36.png')"` (sharp поставляется Astro).
+Для следующей замены положите готовые WebP по тем же путям и пересоберите. При изменении размеров обновите width/height в разметке и OG-метаданных. Не перекодируйте переданные оригиналы без согласования.
+
+## Регрессия dev proxy
+
+В Astro 7 проверка trailingSlash предшествует Vite proxy. Интеграция `local-api-routing` задаёт `ignore` только при `dev`; статическая сборка сохраняет `always`. Пути API не переписываются. После изменения `.env` перезапустите dev server.
+
+```sh
+npm run test:proxy
+```
+
+Проверка занимает порт 4321 (предварительно остановите свой dev server), поднимает настоящий Astro и локальный HTTP-дублер на свободном порту, проверяет GET health, POST leads, тело, Origin и передачу 422 без редиректа. Это транспортный regression test, не PHP/MySQL E2E. Для настоящего backend выставьте API_PROXY_TARGET на его порт (например 18080), APP_ORIGIN — строго адрес страницы, затем проверьте health и синтетическую форму.
 
 ## SEO / production gate
 

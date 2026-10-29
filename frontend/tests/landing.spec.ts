@@ -176,9 +176,19 @@ for (const width of [320, 375, 768, 1024, 1440])
         page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       )
       .toBe(true);
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await expect(page.locator(".hero-art img")).toHaveAttribute("src", "/images/hero.webp");
+    await expect.poll(() => page.locator(".hero-art img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
+    await page.locator(".hero-art").screenshot({ path: `test-results/${test.info().project.name}-hero-${width}.png` });
+    for (const product of products) {
+      const img = page.locator(`#${product.slug} .product-art img`);
+      await img.scrollIntoViewIfNeeded();
+      await expect(img).toHaveAttribute("src", product.image);
+      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    }
     await page.locator("#catalog").scrollIntoViewIfNeeded();
     await page.screenshot({
-      path: `test-results/landing-${width}.png`,
+      path: `test-results/${test.info().project.name}-landing-${width}.png`,
       fullPage: true,
     });
   });

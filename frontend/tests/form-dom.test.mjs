@@ -11,7 +11,7 @@ const html = read("../dist/index.html").replace(
 const code = ts.transpileModule(
   read("../src/lib/lead.mjs").replaceAll("export ", "") +
     "\n" +
-    read("../src/scripts/lead-form.ts").replace(/^import .*;\n/, ""),
+    read("../src/scripts/lead-form.ts").replace(/^import .*;\r?\n/, ""),
   {
     compilerOptions: {
       target: ts.ScriptTarget.ES2022,

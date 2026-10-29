@@ -16,6 +16,11 @@ test("static semantic HTML contains all contract products and usable local asset
     /(?:src|href)="(\/(?:images|_astro|favicon)[^"]+)"/g,
   ))
     assert.ok(existsSync(path.join(import.meta.dirname, "../dist", src)), src);
+  for (const product of products) assert.ok(html.includes(`src="${product.image}"`));
+  assert.match(html, /src="\/images\/hero.webp"/);
+  assert.match(html, /property="og:image" content="\/images\/og-artel36.webp"/);
+  assert.match(html, /property="og:image:width" content="1733"/);
+  assert.match(html, /property="og:image:height" content="908"/);
   const schema = JSON.parse(
     html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1],
   );

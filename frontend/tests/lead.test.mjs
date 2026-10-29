@@ -23,6 +23,8 @@ test("contract boundaries and independent consent", () => {
   assert.ok(validateLead({ ...valid, message: "я".repeat(1001) }).message);
   for (const phone of [
     "abc1234",
+    "1234567890123456",
+    "1".repeat(7) + " ".repeat(18),
     "-------",
     "123456",
     "+".repeat(25),
@@ -30,6 +32,8 @@ test("contract boundaries and independent consent", () => {
   ])
     assert.ok(validateLead({ ...valid, phone }).phone);
   assert.deepEqual(validateLead({ ...valid, phone: "+7 (999) 000-00-00" }), {});
+  for (const phone of ["1234567", "123456789012345", "123456789012345" + " ".repeat(9)])
+    assert.deepEqual(validateLead({ ...valid, phone }), {});
   assert.ok(validateLead({ ...valid, consent: false }).consent);
   assert.equal(consentVersion, "v1");
 });

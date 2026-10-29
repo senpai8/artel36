@@ -14,12 +14,21 @@ export default defineConfig({
   output: "static",
   site,
   trailingSlash: "always",
+  integrations: [{
+    name: "local-api-routing",
+    hooks: {
+      "astro:config:setup": ({ command, updateConfig }) => {
+        // Astro checks trailing slashes before Vite proxy in dev.
+        if (command === "dev") updateConfig({ trailingSlash: "ignore" });
+      },
+    },
+  }],
   server: { allowedHosts: ["terminal.local"] },
   devToolbar: { enabled: false },
   vite: {
     server: {
       proxy: target
-        ? { "/api/v1": { target, changeOrigin: false } }
+        ? { "^/api/v1(?:/|\\?|$)": { target, changeOrigin: false } }
         : undefined,
     },
   },
