@@ -19,14 +19,16 @@ final class Outbox
     }
 
     /** Claim one job with a short row lock; never hold the transaction during I/O. */
-    public function claim(): ?array
+    public function claim(int $afterId = 0): ?array
     {
         $this->db->beginTransaction();
         try {
-            $row = $this->db->query("SELECT * FROM notification_outbox WHERE
+            $query = $this->db->prepare("SELECT * FROM notification_outbox WHERE id > ? AND (
                 (state = 'pending' AND next_attempt_at <= UTC_TIMESTAMP(6)) OR
                 (state = 'sending' AND lease_until <= UTC_TIMESTAMP(6))
-                ORDER BY id LIMIT 1 FOR UPDATE")->fetch();
+                ) ORDER BY id LIMIT 1 FOR UPDATE");
+            $query->execute([$afterId]);
+            $row = $query->fetch();
             if (!$row) {
                 $this->db->commit();
                 return null;
@@ -35,7 +37,7 @@ final class Outbox
                 $q = $this->db->prepare("UPDATE notification_outbox SET state = 'failed', last_error_code = 'RETRIES_EXHAUSTED', lease_token = NULL, lease_until = NULL WHERE id = ?");
                 $q->execute([$row['id']]);
                 $this->db->commit();
-                return ['exhausted' => true];
+                return ['exhausted' => true, 'id' => $row['id']];
             }
             $token = bin2hex(random_bytes(16));
             $q = $this->db->prepare("UPDATE notification_outbox SET state = 'sending', attempts = attempts + 1,

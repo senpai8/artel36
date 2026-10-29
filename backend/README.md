@@ -159,7 +159,7 @@ Origin сравнивается с настроенным `APP_ORIGIN`, а не 
 
 Email: PHPMailer, обязательные SMTP auth и SMTPS (465 по умолчанию) либо STARTTLS (обычно 587), проверка сертификата включена. Имя/телефон/товар/комментарий/версия и время согласия находятся в HTML с escaping и в текстовой части. Пользовательские строки не попадают в заголовки. Заполнить `SMTP_HOST`, `SMTP_PORT`, `SMTP_ENCRYPTION=smtps|starttls`, `SMTP_USER`, `SMTP_PASSWORD`, `SMTP_FROM`, `NOTIFY_TO`. `SMTP_RU_CONFIRMED=true` выставляется **после** подтверждения российской инфраструктуры/получателя; это операторское подтверждение, не автоматическое определение страны по домену.
 
-Telegram: HTTPS только к `api.telegram.org`, без redirect, с проверкой сертификата и таймаутами. Настроить `TELEGRAM_BOT_TOKEN` и числовой `TELEGRAM_CHAT_ID`. Текст содержит исключительно `lead.created <random UUID> <UTC timestamp>`. Имени, телефона, комментария, товара, IP и URL посетителя нет. Chat ID — заранее заданный получатель, не поле заявки.
+Telegram: HTTPS только к `api.telegram.org`, без redirect, с проверкой сертификата и таймаутами. Настроить `TELEGRAM_BOT_TOKEN` и числовой `TELEGRAM_CHAT_ID`. Текст содержит исключительно `<random UUID> <UTC timestamp>`. Имени, телефона, комментария, товара, IP и URL посетителя нет. Chat ID — заранее заданный получатель, не поле заявки.
 
 ```bash
 php bin/outbox.php
@@ -216,3 +216,7 @@ WHERE id = 123 AND state = 'failed';
 ## Для архитектора
 
 Предлагается отдельная общая правка CI: PHP lint + unit и MySQL service integration по командам этого README, затем итоговое frontend → API → external notification QA. `.github/**` и `PROJECT_STATUS.md` этот backend PR не меняет. Фронтенд должен показывать контрактное «Заявка сохранена», а не «Письмо доставлено». Повтор POST после потери HTTP-ответа может создать ещё одну заявку: idempotency key отсутствует в текущем контракте; его добавление требует согласованного изменения контракта.
+
+## Исправления после Windows QA 29.10.2026
+
+Актуальные настройки frontend proxy, Telegram и SMTP: [NOTIFICATIONS.md](NOTIFICATIONS.md). Результаты MySQL 8 / MariaDB 11.4: [QA_2026-10-29.md](QA_2026-10-29.md). Каждый worker-проход использует возрастающий ID-курсор: повтор той же задачи возможен только в последующем проходе. Это не отменяет lease и at-least-once семантику.

@@ -3,21 +3,26 @@ declare(strict_types=1);
 
 require dirname(__DIR__) . '/bootstrap.php';
 
+final class AssertionFailure extends RuntimeException {}
+
 final class Suite
 {
     private int $passed = 0;
     private int $failed = 0;
+    public $beforeEach = null;
 
     public function test(string $label, callable $run): void
     {
         try {
+            if ($this->beforeEach !== null) { ($this->beforeEach)($label); }
             $run();
             $this->passed++;
             echo "PASS {$label}\n";
         } catch (Throwable $e) {
             $this->failed++;
+            if ($e instanceof AssertionFailure) { echo $e->getMessage() . "\n"; }
             // Only fixed test labels. No DB credentials or submitted fields in CI logs.
-            echo "FAIL {$label} (" . get_class($e) . ")\n";
+            echo "FAIL {$label} (" . get_class($e) . "; " . basename($e->getFile()) . ":" . $e->getLine() . ")\n";
         }
     }
 
@@ -31,7 +36,8 @@ final class Suite
 function check(bool $condition): void
 {
     if (!$condition) {
-        throw new RuntimeException('ASSERTION_FAILED');
+        $site = debug_backtrace(DEBUG_BACKTRACE_IGNORE_ARGS, 1)[0];
+        throw new AssertionFailure('ASSERTION_FAILED ' . basename($site['file']) . ':' . $site['line']);
     }
 }
 

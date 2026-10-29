@@ -8,7 +8,7 @@ final class NotificationContent
     public static function telegram(array $lead): string
     {
         // Explicit allowlist. Never serialize the lead or include input-derived text.
-        return 'lead.created ' . $lead['id'] . ' ' . self::utc($lead['created_at']);
+        return $lead['id'] . ' ' . self::utc($lead['created_at']);
     }
 
     public static function email(array $lead): array

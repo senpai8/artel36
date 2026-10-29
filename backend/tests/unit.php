@@ -130,6 +130,6 @@ $suite->test('email escapes HTML; Telegram payload has only event UUID UTC', sta
     check(!str_contains($content['html'], '<script>') && !str_contains($content['html'], '<img'));
     check(str_contains($content['html'], '&lt;script&gt;'));
     check(str_contains($content['text'], $lead['phone']));
-    check(NotificationContent::telegram($lead) === 'lead.created ' . $lead['id'] . ' 2026-10-28T12:00:00.123456Z');
+    check(NotificationContent::telegram($lead) === $lead['id'] . ' 2026-10-28T12:00:00.123456Z');
 });
 $suite->finish();

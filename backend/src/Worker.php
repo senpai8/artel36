@@ -16,11 +16,13 @@ final class Worker
         }
         $result = ['claimed' => 0, 'sent' => 0, 'deferred_or_failed' => 0, 'exhausted' => 0, 'lease_lost' => 0];
         $this->outbox->pruneRateLimits();
+        $afterId = 0;
         for ($i = 0; $i < $batch; $i++) {
-            $job = $this->outbox->claim();
+            $job = $this->outbox->claim($afterId);
             if ($job === null) {
                 break;
             }
+            $afterId = (int) $job['id'];
             if (isset($job['exhausted'])) {
                 $result['exhausted']++;
                 continue;

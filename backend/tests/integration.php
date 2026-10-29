@@ -16,7 +16,7 @@ $values = [
     'DB_NAME' => 'mysql',
     'RATE_LIMIT_SECRET' => bin2hex(random_bytes(32)),
     'RATE_LIMIT_MAX' => '1000', 'RATE_LIMIT_WINDOW' => '3600',
-    'OUTBOX_MAX_ATTEMPTS' => '3', 'OUTBOX_BACKOFF_SECONDS' => '1',
+    'OUTBOX_MAX_ATTEMPTS' => '3', 'OUTBOX_BACKOFF_SECONDS' => '3600',
 ];
 $serverProcess = null;
 $db = null;
@@ -214,6 +214,15 @@ try {
         check($count('leads') === $before + 3);
     });
 
+    // Independent fixtures for every remaining outbox scenario, even after failure.
+    $suite->beforeEach = static function (string $label) use ($db): void {
+        $db->exec('DELETE FROM leads'); // FK cascade, this suite's randomly named DB only.
+        if (str_starts_with($label, 'SMTP and Telegram failure')
+            || str_starts_with($label, 'foundation migration')) {
+            (new LeadRepository($db))->save(sample());
+        }
+    };
+
     $suite->test('SMTP and Telegram failure preserve leads; backoff then successful retry', static function () use ($db, $config, $count): void {
         $before = $count('leads');
         $notifier = new class implements Notifier {
@@ -240,6 +249,28 @@ try {
         check((int) $db->query("SELECT COUNT(*) FROM notification_outbox WHERE state = 'sent' AND attempts = 2 AND sent_at IS NOT NULL AND last_error_code IS NULL")->fetchColumn() === $count('notification_outbox'));
         check($worker->run(100)['claimed'] === 0);
     });
+    $suite->test('retry becoming due during batch is deferred to next run', static function () use ($db, $values): void {
+        $config = new Config(array_merge($values, ['OUTBOX_BACKOFF_SECONDS' => '1']));
+        (new LeadRepository($db))->save(sample());
+        $notifier = new class($db) implements Notifier {
+            public int $calls = 0;
+            public function __construct(private PDO $db) {}
+            public function send(string $channel, array $lead): void {
+                $this->calls++;
+                // Deterministic slow-machine boundary: previous failure is now due.
+                $this->db->exec("UPDATE notification_outbox SET next_attempt_at = UTC_TIMESTAMP(6) - INTERVAL 1 SECOND WHERE state = 'pending' AND attempts > 0");
+                throw new RuntimeException('TEST_TRANSPORT_FAILURE');
+            }
+        };
+        $worker = new Worker(new Outbox($db, $config), $notifier);
+        check($worker->run(100)['claimed'] === 2);
+        check($notifier->calls === 2);
+        check((int) $db->query('SELECT MAX(attempts) FROM notification_outbox')->fetchColumn() === 1);
+        check((int) $db->query("SELECT COUNT(*) FROM notification_outbox WHERE state = 'pending'")->fetchColumn() === 2);
+        $db->exec('UPDATE notification_outbox SET next_attempt_at = UTC_TIMESTAMP(6) - INTERVAL 1 SECOND');
+        check($worker->run(100)['claimed'] === 2);
+        check($notifier->calls === 4);
+    });
     $suite->test('crash lease recovery, stale owner fenced, retry ceiling terminal', static function () use ($db, $config): void {
         (new LeadRepository($db))->save(sample());
         $outbox = new Outbox($db, $config);
@@ -257,7 +288,7 @@ try {
         $last = $outbox->claim();
         check($last['attempts'] === 3);
         $db->exec('UPDATE notification_outbox SET lease_until = UTC_TIMESTAMP(6) - INTERVAL 1 SECOND WHERE id = ' . (int) $last['id']);
-        check($outbox->claim() === ['exhausted' => true]);
+        check(($outbox->claim()['exhausted'] ?? false) === true);
         check($db->query('SELECT state FROM notification_outbox WHERE id = ' . (int) $last['id'])->fetchColumn() === 'failed');
         check($outbox->claim() === null);
     });
