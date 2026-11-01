@@ -14,6 +14,7 @@ final class LeadRepository
     public function save(\stdClass $data): string
     {
         $id = Security::uuid();
+        $sqlStart = hrtime(true);
         $this->db->beginTransaction();
         try {
             $insert = $this->db->prepare('INSERT INTO leads (id, name, phone, product_slug, message, consent_version, consent_at) VALUES (?, ?, ?, ?, ?, ?, UTC_TIMESTAMP(6))');
@@ -22,7 +23,10 @@ final class LeadRepository
             foreach (['email', 'telegram'] as $channel) {
                 $event->execute([$id, $channel]);
             }
+            Metrics::record('lead_sql', $sqlStart);
+            $commitStart = hrtime(true);
             $this->db->commit();
+            Metrics::record('lead_commit', $commitStart);
             return $id;
         } catch (\Throwable $e) {
             if ($this->db->inTransaction()) {

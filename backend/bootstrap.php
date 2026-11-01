@@ -9,4 +9,6 @@ set_error_handler(static function (int $severity): bool {
     }
     throw new ErrorException('RUNTIME_ERROR', 0, $severity);
 });
+$autoloadStart = hrtime(true);
 require __DIR__ . '/vendor/autoload.php';
+\Artel36\Metrics::record('autoload', $autoloadStart);

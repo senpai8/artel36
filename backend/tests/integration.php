@@ -8,11 +8,11 @@ use Artel36\{Application, Config, Database, LeadRepository, Notifier, Outbox, Pr
 $suite = new Suite();
 $database = 'artel36_test_' . bin2hex(random_bytes(6));
 $values = [
-    'APP_ENV' => 'test', 'APP_ORIGIN' => 'http://localhost:8080', 'LEADS_ENABLED' => 'true',
+    'ARTEL_TIMINGS' => 'true', 'APP_ENV' => 'test', 'APP_ORIGIN' => 'http://localhost:8080', 'LEADS_ENABLED' => 'true',
     'DB_HOST' => getenv('TEST_DB_HOST') ?: '127.0.0.1',
     'DB_PORT' => getenv('TEST_DB_PORT') ?: '3307',
     'DB_USER' => getenv('TEST_DB_USER') ?: 'root',
-    'DB_PASSWORD' => getenv('TEST_DB_PASSWORD') ?: 'local_test_only',
+    'DB_PASSWORD' => getenv('TEST_DB_PASSWORD') === false ? 'local_test_only' : getenv('TEST_DB_PASSWORD'),
     'DB_NAME' => 'mysql',
     'RATE_LIMIT_SECRET' => bin2hex(random_bytes(32)),
     'RATE_LIMIT_MAX' => '1000', 'RATE_LIMIT_WINDOW' => '3600',
@@ -22,7 +22,19 @@ $serverProcess = null;
 $db = null;
 $admin = null;
 try {
-    $admin = Database::connect(new Config($values));
+    $dbStart = hrtime(true);
+    $deadline = microtime(true) + 60;
+    do {
+        try {
+            $admin = Database::connect(new Config($values));
+            $admin->query('SELECT 1')->fetchColumn();
+            break;
+        } catch (PDOException $e) {
+            if (microtime(true) >= $deadline) { throw new RuntimeException('DB_READINESS_TIMEOUT'); }
+            usleep(100000);
+        }
+    } while (true);
+    echo json_encode(['metric' => 'db_ready', 'ms' => (hrtime(true) - $dbStart) / 1e6]) . "\n";
     echo 'Database: ' . $admin->query('SELECT VERSION()')->fetchColumn() . "\n";
     // Never touch an existing DB. Identifier is generated internally, not an env input.
     $admin->exec('CREATE DATABASE `' . $database . '` CHARACTER SET utf8mb4');
@@ -45,14 +57,22 @@ try {
         $serverProcess = proc_open([PHP_BINARY, '-S', '127.0.0.1:' . $port, '-t', 'public', 'router.php'],
             [0 => ['pipe', 'r'], 1 => ['file', $log, 'a'], 2 => ['file', $log, 'a']], $pipes, dirname(__DIR__), array_merge(getenv(), $values));
         fclose($pipes[0]);
-        for ($i = 0; $i < 60; $i++) {
-            $s = @stream_socket_client('tcp://127.0.0.1:' . $port, $error, $message, 0.1);
-            if ($s !== false) {
-                fclose($s);
-                return;
-            }
+        $started = hrtime(true);
+        $deadline = microtime(true) + 60;
+        do {
+            if (!proc_get_status($serverProcess)['running']) { break; }
+            $probe = curl_init('http://127.0.0.1:' . $port . '/api/v1/health');
+            curl_setopt_array($probe, [CURLOPT_PROXY => '', CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_CONNECTTIMEOUT_MS => 500,
+                CURLOPT_TIMEOUT_MS => max(1, (int) (($deadline - microtime(true)) * 1000))]);
+            $reply = curl_exec($probe);
+            $code = curl_getinfo($probe, CURLINFO_RESPONSE_CODE);
+            $errno = curl_errno($probe);
+            curl_close($probe);
+            echo json_encode(['metric' => 'http_ready', 'ms' => round((hrtime(true) - $started) / 1e6, 3), 'status' => $code, 'curl_errno' => $errno]) . "\n";
+            if ($code === 200 && json_decode((string) $reply, true) === ['status' => 'ok']) { return; }
             usleep(50000);
-        }
+        } while (microtime(true) < $deadline);
         throw new RuntimeException('TEST_SERVER_UNAVAILABLE');
     };
     $stopServer = static function () use (&$serverProcess): void {
@@ -71,7 +91,7 @@ try {
             $requestHeaders[strtolower(explode(':', $header, 2)[0])] = $header;
         }
         curl_setopt_array($curl, [CURLOPT_PROXY => '', CURLOPT_CUSTOMREQUEST => $method, CURLOPT_POSTFIELDS => $body,
-            CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 10,
+            CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT_MS => 1000, CURLOPT_TIMEOUT => 10,
             CURLOPT_HTTPHEADER => array_values($requestHeaders),
             CURLOPT_HEADERFUNCTION => static function ($curl, string $line) use (&$responseHeaders): int {
                 $responseHeaders[] = trim($line);
@@ -79,6 +99,10 @@ try {
             }]);
         $raw = curl_exec($curl);
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
+        echo json_encode(['metric' => 'http_request', 'status' => $status, 'curl_errno' => curl_errno($curl),
+            'connect_ms' => round(curl_getinfo($curl, CURLINFO_CONNECT_TIME) * 1000, 3),
+            'ttfb_ms' => round(curl_getinfo($curl, CURLINFO_STARTTRANSFER_TIME) * 1000, 3),
+            'total_ms' => round(curl_getinfo($curl, CURLINFO_TOTAL_TIME) * 1000, 3)]) . "\n";
         curl_close($curl);
         return [$status, is_string($raw) ? json_decode($raw, true) : null, $responseHeaders, $raw];
     };
@@ -380,6 +404,9 @@ try {
         check($db->query('SELECT state FROM notification_outbox WHERE id = ' . $id)->fetchColumn() === 'pending');
         check(in_array('lease_until', $db->query('SHOW COLUMNS FROM notification_outbox')->fetchAll(PDO::FETCH_COLUMN), true));
     });
+    foreach (file($log) as $line) {
+        if (preg_match('/(\{"metric":.*\})/', $line, $match)) { echo $match[1] . "\n"; }
+    }
     $stopServer();
 } catch (Throwable $e) {
     $suite->test('integration environment available', static function (): void { check(false); });

@@ -27,6 +27,7 @@ final class RateLimiter
         }
         // No raw IP is persisted, nor are untrusted proxy headers used.
         $hash = hash_hmac('sha256', bin2hex($packed) . ':' . intdiv($now, $window), $secret);
+        $rateStart = hrtime(true);
         $this->db->beginTransaction();
         try {
             $query = $this->db->prepare('INSERT INTO lead_rate_limits (bucket_hash, hits, expires_at) VALUES (?, 1, ?) ON DUPLICATE KEY UPDATE hits = LEAST(hits + 1, ?)');
@@ -35,6 +36,7 @@ final class RateLimiter
             $query->execute([$hash]);
             $allowed = (int) $query->fetchColumn() <= $limit;
             $this->db->commit();
+            Metrics::record('rate_sql_commit', $rateStart);
             return [$allowed, $end - $now];
         } catch (\Throwable $e) {
             if ($this->db->inTransaction()) {
