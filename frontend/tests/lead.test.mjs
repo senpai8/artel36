@@ -59,3 +59,18 @@ test("canonical origin is opt-in and rejects placeholders and insecure URLs", ()
   // Syntactic fixture only; this is not a claimed production domain.
   assert.equal(productionOrigin("https://artel36.ru/"), "https://artel36.ru");
 });
+
+test('Unicode codepoints, PHP trim and control-character parity', () => {
+  for (const name of ['😀😀', '😀'.repeat(80), ' АБ ', '\u00a0\u00a0'])
+    assert.deepEqual(validateLead({ ...valid, name }), {}, JSON.stringify(name));
+  for (const name of ['😀', '😀'.repeat(81), ' '.repeat(79) + 'АБ', 'А\u0000Б', 'А\tБ', 'А\nБ', 'А\x7fБ', '\ud800Б'])
+    assert.ok(validateLead({ ...valid, name }).name, JSON.stringify(name));
+  for (const message of ['😀'.repeat(1000), 'строка\n\tещё\r\n', '\x01\x7f', '\u00a0'])
+    assert.deepEqual(validateLead({ ...valid, message }), {});
+  for (const message of ['😀'.repeat(1001), 'я'.repeat(1001), 'a\0b', '\udfff'])
+    assert.ok(validateLead({ ...valid, message }).message);
+  for (const phone of ['1234567', '123456789012345', '+(123) 456-789012345    '])
+    assert.deepEqual(validateLead({ ...valid, phone }), {}, phone);
+  for (const phone of ['123456', '1234567890123456', '1234567' + ' '.repeat(18), '123\t4567', '1234567\n', '123\r4567', '123\x7f4567', '123\u00a04567', '123\ufeff4567', '１２３４５６７'])
+    assert.ok(validateLead({ ...valid, phone }).phone, JSON.stringify(phone));
+});

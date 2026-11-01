@@ -104,7 +104,7 @@ test("POST contract, double-click prevention and genuine 201 acknowledgement", a
   await page.getByRole("button", { name: "Отправить вопрос" }).click();
   await expect(page.locator(".submit-button")).toBeDisabled();
   await page.locator("#lead-form").dispatchEvent("submit");
-  expect(count).toBe(1);
+  await expect.poll(() => count).toBe(1);
   release();
   await expect(page.locator("#form-status")).toHaveAttribute(
     "data-state",
@@ -152,7 +152,7 @@ test("network failure and malformed 201 stay errors", async ({ page }) => {
   await page.locator(".submit-button").click();
   await expect(page.locator("#form-status")).toHaveAttribute(
     "data-state",
-    "error",
+    "unknown",
   );
   await page.unroute("**/api/v1/leads");
   await page.route("**/api/v1/leads", (r) =>
@@ -165,7 +165,7 @@ test("network failure and malformed 201 stay errors", async ({ page }) => {
   await page.locator(".submit-button").click();
   await expect(page.locator("#form-status")).toHaveAttribute(
     "data-state",
-    "error",
+    "unknown",
   );
 });
 for (const width of [320, 375, 768, 1024, 1440])

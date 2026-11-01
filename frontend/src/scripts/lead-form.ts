@@ -65,10 +65,10 @@ if (form) {
     if (!local || pending) return;
     const data = new FormData(form);
     const payload = {
-      name: String(data.get("name") ?? "").trim(),
-      phone: String(data.get("phone") ?? "").trim(),
+      name: String(data.get("name") ?? ""),
+      phone: String(data.get("phone") ?? ""),
       product_slug: product.value || null,
-      message: String(data.get("message") ?? "").trim(),
+      message: String(data.get("message") ?? ""),
       consent: data.get("consent") === "on",
       consent_version: consentVersion,
       website: String(data.get("website") ?? ""),
@@ -86,7 +86,10 @@ if (form) {
     status.textContent = "Сохраняем тестовый вопрос…";
     status.dataset.state = "pending";
     const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 15000);
+    const slowNotice = window.setTimeout(() => {
+      status.textContent = "Сервер отвечает дольше обычного. Дождитесь результата; повторная отправка пока заблокирована.";
+    }, 15000);
+    const timeout = window.setTimeout(() => controller.abort(), 30000);
     try {
       const response = await fetch("/api/v1/leads", {
         method: "POST",
@@ -111,6 +114,7 @@ if (form) {
           !result.id
         )
           throw new Error("Invalid acknowledgement");
+        if (controller.signal.aborted) throw new Error("Acknowledgement after timeout");
         form.reset();
         showErrors({});
         status.textContent =
@@ -141,14 +145,17 @@ if (form) {
       }
     } catch {
       status.textContent =
-        "Отправка пока недоступна. Если связь прервалась, результат неизвестен: повторная отправка может создать дубль.";
-      status.dataset.state = "error";
+        "Результат отправки неизвестен. Сервер мог сохранить вопрос до разрыва связи. Автоматического повтора нет; повторная отправка может создать дубль.";
+      status.dataset.state = "unknown";
     } finally {
       clearTimeout(timeout);
+      clearTimeout(slowNotice);
       pending = false;
       setDisabled(false);
       form.removeAttribute("aria-busy");
-      button.innerHTML = 'Отправить вопрос <span aria-hidden="true">↗</span>';
+      if (status.dataset.state === "unknown")
+        button.textContent = "Отправить ещё раз (возможен дубль)";
+      else button.innerHTML = 'Отправить вопрос <span aria-hidden="true">↗</span>';
     }
   });
 }

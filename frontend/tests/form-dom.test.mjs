@@ -124,7 +124,7 @@ for (const status of [200, 204, 400, 403, 404, 415, 422, 429, 500, 503])
       assert.equal($("#phone").getAttribute("aria-invalid"), "true");
     await w.happyDOM.close();
   });
-test("malformed 201, HTML fallback and network loss are errors", async () => {
+test("malformed 201, HTML fallback and network loss leave an unknown result", async () => {
   for (const mode of ["malformed", "missing-id", "network"]) {
     const { w, $, complete, submit, settle } = setup();
     complete();
@@ -139,7 +139,7 @@ test("malformed 201, HTML fallback and network loss are errors", async () => {
     };
     submit();
     await settle();
-    assert.equal($("#form-status").dataset.state, "error");
+    assert.equal($("#form-status").dataset.state, "unknown");
     assert.doesNotMatch($("#form-status").textContent, /private details/);
     assert.equal($(".submit-button").disabled, false);
     await w.happyDOM.close();
@@ -155,4 +155,99 @@ test("all product links transfer only valid slugs; query cannot inject an option
     assert.equal(w.location.hash, "#contact");
   }
   await w.happyDOM.close();
+});
+
+test('form preserves Unicode and whitespace and rejects controls before fetch', async () => {
+  const { w, $, complete, submit, settle } = setup();
+  try {
+    complete();
+    assert.equal($('#name').hasAttribute('maxlength'), false);
+    assert.equal($('#message').hasAttribute('maxlength'), false);
+    $('#name').value = '😀'.repeat(80);
+    $('#message').value = '😀'.repeat(1000);
+    let calls = 0;
+    w.fetch = async (_url, options) => {
+      calls++;
+      const body = JSON.parse(options.body);
+      assert.equal(Array.from(body.name).length, 80);
+      assert.equal(Array.from(body.message).length, 1000);
+      return new Response('{}', { status: 422 });
+    };
+    submit(); await settle();
+    assert.equal(calls, 1);
+    assert.equal($('#form-status').dataset.state, 'error');
+    for (const [field, value] of [['name', 'А\x01Б'], ['phone', '123\t4567'], ['message', 'a\0b']]) {
+      complete(); $('#message').value = ''; $(`#${field}`).value = value;
+      submit(); await settle();
+      assert.equal(calls, 1);
+      assert.equal($(`#${field}`).getAttribute('aria-invalid'), 'true');
+    }
+    complete(); $('#name').value = '  АБ  '; $('#message').value = '  Вопрос  ';
+    w.fetch = async (_url, options) => {
+      const body = JSON.parse(options.body);
+      assert.equal(body.name, '  АБ  ');
+      assert.equal(body.message, '  Вопрос  ');
+      return new Response('{}', { status: 422 });
+    };
+    submit(); await settle();
+    assert.equal($('#form-status').dataset.state, 'error');
+  } finally { await w.happyDOM.close(); }
+});
+
+test('connection loss after possible commit is unknown; retry requires a new submit', async () => {
+  const { w, $, complete, submit, settle } = setup();
+  try {
+    complete();
+    let calls = 0;
+    w.fetch = async () => { calls++; throw new Error('connection lost after possible commit'); };
+    submit(); await settle();
+    assert.equal($('#form-status').dataset.state, 'unknown');
+    assert.match($('#form-status').textContent, /Результат отправки неизвестен/);
+    assert.match($('.submit-button').textContent, /возможен дубль/);
+    assert.equal($('#name').value, 'Тест');
+    assert.equal($('#consent').checked, true);
+    await settle(); assert.equal(calls, 1);
+    w.fetch = async () => { calls++; return new Response(JSON.stringify({ id: 'manual-retry', status: 'accepted' }), { status: 201 }); };
+    submit(); await settle();
+    assert.equal(calls, 2);
+    assert.equal($('#form-status').dataset.state, 'success');
+  } finally { await w.happyDOM.close(); }
+});
+
+test('real timers: 22.25s acknowledgement succeeds; 30s timeout remains unknown', { timeout: 40000 }, async () => {
+  await Promise.all(['slow', 'timeout'].map(async mode => {
+    const { w, $, complete, submit, settle } = setup();
+    let slowTimer;
+    try {
+      complete();
+      let calls = 0;
+      let finish;
+      const finished = new Promise(resolve => { finish = resolve; });
+      w.fetch = async (_url, options) => {
+        calls++;
+        if (mode === 'slow') {
+          await new Promise(resolve => { slowTimer = setTimeout(resolve, 22250); });
+          finish();
+          return new Response(JSON.stringify({ id: 'slow-test', status: 'accepted' }), { status: 201 });
+        }
+        return new Promise((_resolve, reject) => {
+          options.signal.addEventListener('abort', () => { reject(new Error('Aborted')); finish(); }, { once: true });
+        });
+      };
+      const start = performance.now();
+      submit(); submit();
+      assert.equal(calls, 1);
+      assert.equal($('.submit-button').disabled, true);
+      await finished; await settle();
+      assert.ok(performance.now() - start >= (mode === 'slow' ? 22000 : 29500));
+      assert.equal($('#form-status').dataset.state, mode === 'slow' ? 'success' : 'unknown');
+      assert.equal($('.submit-button').disabled, false);
+      assert.equal($('#lead-form').hasAttribute('aria-busy'), false);
+      assert.equal(calls, 1);
+      if (mode === 'timeout') {
+        assert.equal($('#phone').value, '+79990000000');
+        assert.match($('#form-status').textContent, /мог сохранить/);
+      }
+    } finally { clearTimeout(slowTimer); await w.happyDOM.close(); }
+  }));
 });

@@ -8,7 +8,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: [["list"], ["html", { open: "never" }]],
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:4321",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:4324",
     trace: "retain-on-failure",
   },
   projects: [
@@ -21,8 +21,9 @@ export default defineConfig({
   webServer: process.env.PLAYWRIGHT_BASE_URL
     ? undefined
     : {
-        command: "npm run dev -- --host 127.0.0.1 --port 4321",
-        url: "http://127.0.0.1:4321",
-        reuseExistingServer: !process.env.CI,
+        command: "node node_modules/astro/bin/astro.mjs dev --ignore-lock --host 127.0.0.1 --port 4324",
+        url: "http://localhost:4324",
+        reuseExistingServer: false,
+        timeout: 120000,
       },
 });

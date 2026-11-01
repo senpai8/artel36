@@ -13,7 +13,8 @@
     "check": "astro check",
     "test": "node --test tests/*.test.mjs",
     "test:e2e": "playwright test",
-    "test:proxy": "node --test tests/proxy.integration.mjs"
+    "test:proxy": "node --test tests/proxy.integration.mjs",
+    "test:proxy:cli": "node --test tests/proxy-cli.integration.mjs"
   },
   "dependencies": {
     "astro": "7.4.2"

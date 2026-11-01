@@ -896,7 +896,8 @@ textarea:focus-visible,
   margin-top: 20px;
   min-height: 2.8em;
 }
-.form-status[data-state="error"] {
+.form-status[data-state="error"],
+.form-status[data-state="unknown"] {
   color: var(--wine);
 }
 .form-status[data-state="success"] {
