@@ -1,0 +1,66 @@
+[
+  {
+    "file": "desktop-landing-1024.png",
+    "pixels": [
+      1024,
+      5960
+    ],
+    "bytes": 1989030
+  },
+  {
+    "file": "desktop-landing-1440.png",
+    "pixels": [
+      1440,
+      6190
+    ],
+    "bytes": 3089909
+  },
+  {
+    "file": "desktop-landing-768.png",
+    "pixels": [
+      768,
+      7774
+    ],
+    "bytes": 3271862
+  },
+  {
+    "file": "mobile-landing-1024.png",
+    "pixels": [
+      3072,
+      17880
+    ],
+    "bytes": 12036246
+  },
+  {
+    "file": "mobile-landing-1440.png",
+    "pixels": [
+      4320,
+      18570
+    ],
+    "bytes": 18560226
+  },
+  {
+    "file": "mobile-landing-320.png",
+    "pixels": [
+      1026,
+      36315
+    ],
+    "bytes": 14534568
+  },
+  {
+    "file": "mobile-landing-375.png",
+    "pixels": [
+      1227,
+      25965
+    ],
+    "bytes": 7195641
+  },
+  {
+    "file": "mobile-landing-768.png",
+    "pixels": [
+      2304,
+      23322
+    ],
+    "bytes": 20211558
+  }
+]

@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 check
+> astro check
+
+▶ Astro collects anonymous usage data.
+  This information helps us improve Astro.
+  Run "astro telemetry disable" to opt-out.
+  https://astro.build/telemetry
+
+16:14:39 [types] Generated 1.04s
+16:14:39 [check] Getting diagnostics for Astro files in /workspace/scratch/c3b736e16dcd/artel36/frontend...
+Result (26 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+EXIT=0 DURATION_SECONDS=17.049

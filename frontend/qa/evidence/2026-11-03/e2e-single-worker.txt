@@ -1,0 +1,35 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 test:e2e
+> playwright test --config=playwright.local.config.ts --workers=1
+
+[WebServer] (node:34) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 46 tests using 1 worker
+
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/landing.spec.ts:15:1 › eight contract products, anchor navigation, FAQ and legal routes (5.1s)
+  ✓   2 [desktop] › tests/landing.spec.ts:34:1 › mobile menu keyboard, Escape, link close and responsive reset (948ms)
+  ✓   3 [desktop] › tests/landing.spec.ts:56:1 › all cards transfer their exact slug and consent is unchecked (9.8s)
+  ✓   4 [desktop] › tests/landing.spec.ts:80:1 › validation prevents requests (696ms)
+  ✓   5 [desktop] › tests/landing.spec.ts:90:1 › POST contract, double-click prevention and genuine 201 acknowledgement (2.2s)
+  ✓   6 [desktop] › tests/landing.spec.ts:136:3 › HTTP 200 never becomes success (2.2s)
+  ✓   7 [desktop] › tests/landing.spec.ts:136:3 › HTTP 204 never becomes success (2.7s)
+  ✓   8 [desktop] › tests/landing.spec.ts:136:3 › HTTP 400 never becomes success (2.1s)
+  ✓   9 [desktop] › tests/landing.spec.ts:136:3 › HTTP 403 never becomes success (2.1s)
+  ✓  10 [desktop] › tests/landing.spec.ts:136:3 › HTTP 404 never becomes success (2.1s)
+  ✓  11 [desktop] › tests/landing.spec.ts:136:3 › HTTP 415 never becomes success (2.0s)
+  ✓  12 [desktop] › tests/landing.spec.ts:136:3 › HTTP 422 never becomes success (2.1s)
+  ✓  13 [desktop] › tests/landing.spec.ts:136:3 › HTTP 429 never becomes success (2.2s)
+  ✓  14 [desktop] › tests/landing.spec.ts:136:3 › HTTP 500 never becomes success (2.1s)
+  ✓  15 [desktop] › tests/landing.spec.ts:136:3 › HTTP 503 never becomes success (2.2s)
+  ✓  16 [desktop] › tests/landing.spec.ts:166:1 › network failure and malformed 201 remain unknown (2.2s)
+  ✓  17 [desktop] › tests/landing.spec.ts:189:3 › no horizontal overflow at 320px (2.0s)
+  ✓  18 [desktop] › tests/landing.spec.ts:189:3 › no horizontal overflow at 375px (1.9s)
+  ✓  19 [desktop] › tests/landing.spec.ts:189:3 › no horizontal overflow at 768px (2.5s)
+  ✓  20 [desktop] › tests/landing.spec.ts:189:3 › no horizontal overflow at 1024px (2.2s)
+  ✓  21 [desktop] › tests/landing.spec.ts:189:3 › no horizontal overflow at 1440px (3.1s)
+  ✓  22 [desktop] › tests/landing.spec.ts:223:1 › WCAG A/AA automated scan (1.9s)
+  ✓  23 [desktop] › tests/no-js.spec.ts:4:1 › no-JS navigation/content survives and form cannot leak via GET (766ms)

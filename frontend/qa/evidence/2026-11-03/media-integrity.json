@@ -1,0 +1,52 @@
+[
+  {
+    "path": "public/images/hero.webp",
+    "sha256": "1feea50cd1df9e5386bd8c170dbd1caa02d4b8d9e3de5501cf577edeead65f19",
+    "match": true
+  },
+  {
+    "path": "public/images/products/paprika-i-dym.webp",
+    "sha256": "a2682bdbbb763192053d946f7f75df07740fbd0c612f75bff0ecb5e61c29c495",
+    "match": true
+  },
+  {
+    "path": "public/images/products/zerno-dyma.webp",
+    "sha256": "a3c782f049e762f9901d5577955ae4546eca8cce13ba73fd0ea691bbfa2cbe30",
+    "match": true
+  },
+  {
+    "path": "public/images/products/vetchina-masterskaya.webp",
+    "sha256": "8da925eaf134113eafd514cf2cb862ab54b6d70a62b32135d2b57f0adffe9ee8",
+    "match": true
+  },
+  {
+    "path": "public/images/products/doktor-arteli.webp",
+    "sha256": "4193faa8f5e38cc827d4305a574d2ff0c278dd5a981afe1dc1445e4cd0e69ce8",
+    "match": true
+  },
+  {
+    "path": "public/images/og-artel36.webp",
+    "sha256": "d03c1ff4c0adb5a6e4d6387b8ed64bd4995a4f757b351ec0f74bec839528669d",
+    "match": true
+  },
+  {
+    "path": "public/images/products/brusnichnyy-perets.webp",
+    "sha256": "0bdb07cbd14dc40dac5f7c35dd8b3fb9749d9459e42e7bd24e09f1d6a5374ece",
+    "match": true
+  },
+  {
+    "path": "public/images/products/krakovskaya-podvorye.webp",
+    "sha256": "59883548126b7cb072f882493b1cddd6d28b128f085b99b2cbbf8164fd967d95",
+    "match": true
+  },
+  {
+    "path": "public/images/products/okhotnichi-nochi.webp",
+    "sha256": "670ee4db63a1c2057e2196bfcda13bab27d55fceb7ec9582afce4051fc29d9b9",
+    "match": true
+  },
+  {
+    "path": "public/images/products/servelat-kupecheskiy.webp",
+    "sha256": "790306045f646d49d1b782ee9f67b72acb3923bab52c321299ebbd620cdcc16d",
+    "match": true
+  }
+]

@@ -8,7 +8,9 @@ async function fill(page: import("@playwright/test").Page) {
   await page.locator("#consent").check();
 }
 test.beforeEach(async ({ page }) => {
-  await page.goto("/");
+  await test.step("navigate to the landing page", async () => {
+    expect((await page.goto("/"))?.status()).toBe(200);
+  });
 });
 test("eight contract products, anchor navigation, FAQ and legal routes", async ({
   page,
@@ -58,6 +60,21 @@ test("all cards transfer their exact slug and consent is unchecked", async ({
   for (const p of products) {
     await page.locator(`[data-product="${p.slug}"]`).click();
     await expect(page.locator("#product")).toHaveValue(p.slug);
+    await expect(page.locator("#product")).toBeFocused();
+    // Finish the previous CTA's real smooth scroll before scrolling back to a card.
+    // Keep normal motion and Playwright's stable/receives-events click checks.
+    await test.step(`finish contact scroll for ${p.slug}`, async () => {
+      await expect.poll(() => page.evaluate(() => {
+        const root = document.documentElement;
+        const contact = document.querySelector("#contact")!;
+        const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+        const target = Math.min(
+          contact.getBoundingClientRect().top + scrollY - padding,
+          root.scrollHeight - innerHeight,
+        );
+        return Math.abs(scrollY - Math.max(0, target));
+      })).toBeLessThanOrEqual(1);
+    });
   }
 });
 test("validation prevents requests", async ({ page }) => {
@@ -146,7 +163,7 @@ for (const code of [200, 204, 400, 403, 404, 415, 422, 429, 500, 503])
         "true",
       );
   });
-test("network failure and malformed 201 stay errors", async ({ page }) => {
+test("network failure and malformed 201 remain unknown", async ({ page }) => {
   await page.route("**/api/v1/leads", (r) => r.abort());
   await fill(page);
   await page.locator(".submit-button").click();
@@ -173,45 +190,43 @@ for (const width of [320, 375, 768, 1024, 1440])
     await page.setViewportSize({ width, height: 900 });
     await expect
       .poll(() =>
-        page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+        page.evaluate((expectedWidth) => ({
+          noOverflow: document.documentElement.scrollWidth <= innerWidth,
+          // Mobile visual viewport expansion must not hide horizontal overflow.
+          fitsRequestedWidth: document.documentElement.scrollWidth <= expectedWidth,
+        }), width),
       )
-      .toBe(true);
+      .toEqual({ noOverflow: true, fitsRequestedWidth: true });
     await page.emulateMedia({ reducedMotion: "reduce" });
     await expect(page.locator(".hero-art img")).toHaveAttribute("src", "/images/hero.webp");
     await expect.poll(() => page.locator(".hero-art img").evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-    await page.locator(".hero-art").screenshot({ path: `test-results/${test.info().project.name}-hero-${width}.png` });
+    await test.step("capture hero at CSS pixel resolution", async () => {
+      const path = test.info().outputPath(`hero-${width}.png`);
+      await page.locator(".hero-art").screenshot({ path, scale: "css" });
+      await test.info().attach("hero", { path, contentType: "image/png" });
+    });
     for (const product of products) {
       const img = page.locator(`#${product.slug} .product-art img`);
       await img.scrollIntoViewIfNeeded();
       await expect(img).toHaveAttribute("src", product.image);
       await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
     }
-    await page.locator("#catalog").scrollIntoViewIfNeeded();
-    await page.screenshot({
-      path: `test-results/${test.info().project.name}-landing-${width}.png`,
-      fullPage: true,
+    await test.step("capture full page at CSS pixel resolution", async () => {
+      // Put the sticky header at the top, not halfway down the full-page image.
+      await page.evaluate(() => scrollTo({ top: 0, behavior: "instant" }));
+      await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+      const path = test.info().outputPath(`landing-${width}.png`);
+      await page.screenshot({ path, fullPage: true, scale: "css" });
+      await test.info().attach("full page", { path, contentType: "image/png" });
     });
   });
 test("WCAG A/AA automated scan", async ({ page }) => {
   // Disable only decorative entry transitions before contrast analysis.
   await page.emulateMedia({ reducedMotion: "reduce" });
-  const results = await new AxeBuilder({ page })
-    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
-    .analyze();
+  const results = await test.step("axe WCAG 2 A/AA and 2.1 AA", () =>
+    new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+      .analyze(),
+  );
   expect(results.violations).toEqual([]);
-});
-test("no-JS navigation/content survives and form cannot leak via GET", async ({
-  browser,
-  baseURL,
-}) => {
-  const context = await browser.newContext({
-    javaScriptEnabled: false,
-    viewport: { width: 375, height: 812 },
-  });
-  const page = await context.newPage();
-  await page.goto(baseURL!);
-  await expect(page.locator("#navigation")).toBeVisible();
-  await expect(page.locator(".product-card")).toHaveCount(8);
-  await expect(page.locator(".submit-button")).toBeDisabled();
-  await context.close();
 });

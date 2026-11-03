@@ -1,0 +1,19 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 check
+> astro check
+
+16:26:57 [types] Generated 145ms
+16:26:57 [check] Getting diagnostics for Astro files in /workspace/scratch/c3b736e16dcd/artel36/frontend...
+[96mqa-local-diagnose.mjs[0m:[93m1[0m:[93m20[0m - [93mwarning[0m[90m ts(6133): [0m'devices' is declared but its value is never read.
+
+[7m1[0m import { chromium, devices } from '@playwright/test';
+[7m [0m [93m                   ~~~~~~~[0m
+
+Result (29 files): 
+- 0 errors
+- 0 warnings
+- 1 hint
+
+
+EXIT=0 DURATION_SECONDS=12.875

@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 test:proxy:cli
+> node --test tests/proxy-cli.integration.mjs
+
+Astro CLI transport: GET health 200; POST leads 201; foreign Origin 403. Synthetic upstream; no PHP/DB claim.
+✔ Astro CLI localhost:4324 proxies to 127.0.0.1:18082 without a helper (7161.046672ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7396.74374
+
+EXIT=0 DURATION_SECONDS=7.789

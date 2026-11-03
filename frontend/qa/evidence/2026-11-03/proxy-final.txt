@@ -1,0 +1,16 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 test:proxy
+> node --test tests/proxy.integration.mjs
+
+✔ Astro dev forwards canonical API paths, body and Origin unchanged (4147.171594ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6427.204721
+
+EXIT=0 DURATION_SECONDS=6.755

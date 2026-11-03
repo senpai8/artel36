@@ -1606,10 +1606,11 @@ textarea:focus-visible,
     grid-template-columns: repeat(2, 1fr);
   }
 }
-/* Long Cyrillic headings must fit even with classic 15px scrollbars. */
-@media (max-width: 360px) {
+/* Allow for wider system serif fallbacks and classic scrollbars on small screens. */
+@media (max-width: 680px) {
   .approach-copy h2 {
-    font-size: 2.65rem;
+    font-size: clamp(2.25rem, 11vw, 3.2rem);
+    overflow-wrap: anywhere;
   }
 }
 /* Progressive navigation remains in document flow when scripts are unavailable. */

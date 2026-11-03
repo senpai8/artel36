@@ -1,0 +1,14 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 check
+> astro check
+
+16:28:33 [types] Generated 114ms
+16:28:33 [check] Getting diagnostics for Astro files in /workspace/scratch/c3b736e16dcd/artel36/frontend...
+Result (27 files): 
+- 0 errors
+- 0 warnings
+- 0 hints
+
+
+EXIT=0 DURATION_SECONDS=10.774

@@ -1,0 +1,166 @@
+{
+  "width": 320,
+  "scroll": 342,
+  "els": [
+    {
+      "el": "MAIN",
+      "cls": "",
+      "text": " Колбасная мастерская · концепцияТрадиции вкуса.Честностьв д",
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "scroll": 342,
+      "client": 320,
+      "overflow": "visible"
+    },
+    {
+      "el": "SECTION",
+      "cls": "approach",
+      "text": "ТРАДИЦИИ ВКУСАА36ЧЕСТНОСТЬ В ДЕТАЛЯХФорма следует за смыслом",
+      "left": 0,
+      "right": 320,
+      "width": 320,
+      "scroll": 342,
+      "client": 320,
+      "overflow": "visible"
+    },
+    {
+      "el": "DIV",
+      "cls": "container approach-grid",
+      "text": "ТРАДИЦИИ ВКУСАА36ЧЕСТНОСТЬ В ДЕТАЛЯХФорма следует за смыслом",
+      "left": 20,
+      "right": 300,
+      "width": 280,
+      "scroll": 322,
+      "client": 280,
+      "overflow": "visible"
+    },
+    {
+      "el": "DIV",
+      "cls": "approach-copy reveal will-reveal",
+      "text": "03 / Визуальный языкСдержанность.Фактура.Внимание.Хвойный зе",
+      "left": 20,
+      "right": 300,
+      "width": 280,
+      "scroll": 322,
+      "client": 280,
+      "overflow": "visible"
+    },
+    {
+      "el": "H2",
+      "cls": "",
+      "text": "Сдержанность.Фактура.Внимание.",
+      "left": 20,
+      "right": 300,
+      "width": 280,
+      "scroll": 322,
+      "client": 280,
+      "overflow": "visible"
+    },
+    {
+      "el": "LEGEND",
+      "cls": "sr-only",
+      "text": "Ваш вопрос мастерской",
+      "left": 19,
+      "right": 20,
+      "width": 1,
+      "scroll": 203,
+      "client": 1,
+      "overflow": "hidden"
+    },
+    {
+      "el": "DIV",
+      "cls": "honeypot",
+      "text": "Оставьте поле пустым",
+      "left": -10000,
+      "right": -9999,
+      "width": 1,
+      "scroll": 208,
+      "client": 1,
+      "overflow": "hidden"
+    }
+  ]
+}
+{
+  "width": 375,
+  "scroll": 408,
+  "els": [
+    {
+      "el": "MAIN",
+      "cls": "",
+      "text": " Колбасная мастерская · концепцияТрадиции вкуса.Честностьв д",
+      "left": 0,
+      "right": 375,
+      "width": 375,
+      "scroll": 408,
+      "client": 375,
+      "overflow": "visible"
+    },
+    {
+      "el": "SECTION",
+      "cls": "approach",
+      "text": "ТРАДИЦИИ ВКУСАА36ЧЕСТНОСТЬ В ДЕТАЛЯХФорма следует за смыслом",
+      "left": 0,
+      "right": 375,
+      "width": 375,
+      "scroll": 408,
+      "client": 375,
+      "overflow": "visible"
+    },
+    {
+      "el": "DIV",
+      "cls": "container approach-grid",
+      "text": "ТРАДИЦИИ ВКУСАА36ЧЕСТНОСТЬ В ДЕТАЛЯХФорма следует за смыслом",
+      "left": 20,
+      "right": 355,
+      "width": 335,
+      "scroll": 388,
+      "client": 335,
+      "overflow": "visible"
+    },
+    {
+      "el": "DIV",
+      "cls": "approach-copy reveal will-reveal",
+      "text": "03 / Визуальный языкСдержанность.Фактура.Внимание.Хвойный зе",
+      "left": 20,
+      "right": 355,
+      "width": 335,
+      "scroll": 388,
+      "client": 335,
+      "overflow": "visible"
+    },
+    {
+      "el": "H2",
+      "cls": "",
+      "text": "Сдержанность.Фактура.Внимание.",
+      "left": 20,
+      "right": 355,
+      "width": 335,
+      "scroll": 388,
+      "client": 335,
+      "overflow": "visible"
+    },
+    {
+      "el": "LEGEND",
+      "cls": "sr-only",
+      "text": "Ваш вопрос мастерской",
+      "left": 19,
+      "right": 20,
+      "width": 1,
+      "scroll": 203,
+      "client": 1,
+      "overflow": "hidden"
+    },
+    {
+      "el": "DIV",
+      "cls": "honeypot",
+      "text": "Оставьте поле пустым",
+      "left": -10000,
+      "right": -9999,
+      "width": 1,
+      "scroll": 208,
+      "client": 1,
+      "overflow": "hidden"
+    }
+  ]
+}

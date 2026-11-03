@@ -1,0 +1,12 @@
+[
+  {
+    "trace": "test-results/landing-no-horizontal-overflow-at-320px-desktop/trace.zip",
+    "integrity": null,
+    "bytes": 4160483
+  },
+  {
+    "trace": "test-results/landing-no-horizontal-overflow-at-375px-desktop/trace.zip",
+    "integrity": null,
+    "bytes": 4169234
+  }
+]
