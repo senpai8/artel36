@@ -1,0 +1,17 @@
+PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/tmp/artel36-chromium/chromium
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 test:e2e
+> playwright test --workers=2
+
+[WebServer] (node:32) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 46 tests using 2 workers
+
+(node:69) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:68) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [desktop] › tests/landing.spec.ts:34:1 › mobile menu keyboard, Escape, link close and responsive reset (1.2s)
+  ✓   2 [desktop] › tests/landing.spec.ts:15:1 › eight contract products, anchor navigation, FAQ and legal routes (2.9s)

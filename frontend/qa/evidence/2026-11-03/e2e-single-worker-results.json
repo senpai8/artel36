@@ -1,0 +1,730 @@
+{
+  "stats": {
+    "startTime": "2026-11-03T15:21:47.785Z",
+    "duration": 128630.65000000001,
+    "expected": 46,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "tests": [
+    {
+      "title": "eight contract products, anchor navigation, FAQ and legal routes",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 5070,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "mobile menu keyboard, Escape, link close and responsive reset",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 948,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "all cards transfer their exact slug and consent is unchecked",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 9751,
+          "steps": [
+            {
+              "title": "finish contact scroll for doktor-arteli",
+              "duration": 995
+            },
+            {
+              "title": "finish contact scroll for zerno-dyma",
+              "duration": 1185
+            },
+            {
+              "title": "finish contact scroll for servelat-kupecheskiy",
+              "duration": 971
+            },
+            {
+              "title": "finish contact scroll for krakovskaya-podvorye",
+              "duration": 935
+            },
+            {
+              "title": "finish contact scroll for paprika-i-dym",
+              "duration": 924
+            },
+            {
+              "title": "finish contact scroll for vetchina-masterskaya",
+              "duration": 906
+            },
+            {
+              "title": "finish contact scroll for okhotnichi-nochi",
+              "duration": 910
+            },
+            {
+              "title": "finish contact scroll for brusnichnyy-perets",
+              "duration": 907
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "validation prevents requests",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 696,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "POST contract, double-click prevention and genuine 201 acknowledgement",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2214,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 200 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2249,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 204 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2679,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 400 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2087,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 403 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2067,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 404 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2086,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 415 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2050,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 422 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2080,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 429 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2155,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 500 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2079,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 503 never becomes success",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2152,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "network failure and malformed 201 remain unknown",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2245,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 320px",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1954,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 127
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 677
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 375px",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1901,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 140
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 624
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 768px",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2464,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 194
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 1117
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 1024px",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2200,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 254
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 785
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 1440px",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3062,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 383
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 1175
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WCAG A/AA automated scan",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1919,
+          "steps": [
+            {
+              "title": "axe WCAG 2 A/AA and 2.1 AA",
+              "duration": 1252
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "eight contract products, anchor navigation, FAQ and legal routes",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2656,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "mobile menu keyboard, Escape, link close and responsive reset",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 929,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "all cards transfer their exact slug and consent is unchecked",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 11982,
+          "steps": [
+            {
+              "title": "finish contact scroll for doktor-arteli",
+              "duration": 987
+            },
+            {
+              "title": "finish contact scroll for zerno-dyma",
+              "duration": 1260
+            },
+            {
+              "title": "finish contact scroll for servelat-kupecheskiy",
+              "duration": 1126
+            },
+            {
+              "title": "finish contact scroll for krakovskaya-podvorye",
+              "duration": 919
+            },
+            {
+              "title": "finish contact scroll for paprika-i-dym",
+              "duration": 963
+            },
+            {
+              "title": "finish contact scroll for vetchina-masterskaya",
+              "duration": 955
+            },
+            {
+              "title": "finish contact scroll for okhotnichi-nochi",
+              "duration": 1063
+            },
+            {
+              "title": "finish contact scroll for brusnichnyy-perets",
+              "duration": 929
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "validation prevents requests",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 818,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "POST contract, double-click prevention and genuine 201 acknowledgement",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2824,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 200 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2076,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 204 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1984,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 400 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2515,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 403 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2418,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 404 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2549,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 415 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2242,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 422 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2765,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 429 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2107,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 500 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2317,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "HTTP 503 never becomes success",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2179,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "network failure and malformed 201 remain unknown",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2296,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 320px",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2061,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 149
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 731
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 375px",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2122,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 159
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 633
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 768px",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2745,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 206
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 1088
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 1024px",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 2272,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 251
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 788
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no horizontal overflow at 1440px",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 3141,
+          "steps": [
+            {
+              "title": "capture hero at CSS pixel resolution",
+              "duration": 339
+            },
+            {
+              "title": "capture full page at CSS pixel resolution",
+              "duration": 1374
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "WCAG A/AA automated scan",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 1742,
+          "steps": [
+            {
+              "title": "axe WCAG 2 A/AA and 2.1 AA",
+              "duration": 1324
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "no-JS navigation/content survives and form cannot leak via GET",
+      "project": "desktop",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 766,
+          "steps": []
+        }
+      ]
+    },
+    {
+      "title": "no-JS navigation/content survives and form cannot leak via GET",
+      "project": "mobile",
+      "status": "expected",
+      "results": [
+        {
+          "status": "passed",
+          "duration": 686,
+          "steps": []
+        }
+      ]
+    }
+  ]
+}

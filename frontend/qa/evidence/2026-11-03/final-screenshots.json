@@ -1,0 +1,162 @@
+[
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1024px-desktop/hero-1024.png",
+    "pixels": [
+      502,
+      806
+    ],
+    "bytes": 495842
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1024px-desktop/landing-1024.png",
+    "pixels": [
+      1024,
+      5960
+    ],
+    "bytes": 2026887
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1024px-mobile/hero-1024.png",
+    "pixels": [
+      502,
+      806
+    ],
+    "bytes": 495568
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1024px-mobile/landing-1024.png",
+    "pixels": [
+      1024,
+      5960
+    ],
+    "bytes": 2056744
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1440px-desktop/hero-1440.png",
+    "pixels": [
+      706,
+      806
+    ],
+    "bytes": 674187
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1440px-desktop/landing-1440.png",
+    "pixels": [
+      1440,
+      6190
+    ],
+    "bytes": 3113664
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1440px-mobile/hero-1440.png",
+    "pixels": [
+      706,
+      806
+    ],
+    "bytes": 673903
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-1440px-mobile/landing-1440.png",
+    "pixels": [
+      1440,
+      6190
+    ],
+    "bytes": 3145653
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-320px-desktop/hero-320.png",
+    "pixels": [
+      280,
+      321
+    ],
+    "bytes": 154026
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-320px-desktop/landing-320.png",
+    "pixels": [
+      320,
+      12085
+    ],
+    "bytes": 2264176
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-320px-mobile/hero-320.png",
+    "pixels": [
+      280,
+      321
+    ],
+    "bytes": 153950
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-320px-mobile/landing-320.png",
+    "pixels": [
+      320,
+      12084
+    ],
+    "bytes": 2303590
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-375px-desktop/hero-375.png",
+    "pixels": [
+      335,
+      381
+    ],
+    "bytes": 203537
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-375px-desktop/landing-375.png",
+    "pixels": [
+      375,
+      8622
+    ],
+    "bytes": 1261898
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-375px-mobile/hero-375.png",
+    "pixels": [
+      335,
+      381
+    ],
+    "bytes": 203364
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-375px-mobile/landing-375.png",
+    "pixels": [
+      375,
+      8622
+    ],
+    "bytes": 1294672
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-768px-desktop/hero-768.png",
+    "pixels": [
+      384,
+      721
+    ],
+    "bytes": 366062
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-768px-desktop/landing-768.png",
+    "pixels": [
+      768,
+      7774
+    ],
+    "bytes": 3303069
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-768px-mobile/hero-768.png",
+    "pixels": [
+      384,
+      721
+    ],
+    "bytes": 365812
+  },
+  {
+    "file": "test-results/landing-no-horizontal-overflow-at-768px-mobile/landing-768.png",
+    "pixels": [
+      768,
+      7774
+    ],
+    "bytes": 3335924
+  }
+]

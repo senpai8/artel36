@@ -1,0 +1,29 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm.
+
+> artel36-frontend@1.0.0 build
+> astro build
+
+10:00:56 [types] Generated 42ms
+10:00:56 [build] output: "static"
+10:00:56 [build] mode: "static"
+10:00:56 [build] directory: /workspace/scratch/c3b736e16dcd/artel36/frontend/dist/
+10:00:56 [build] Collecting build info...
+10:00:56 [build] ✓ Completed in 84ms.
+10:00:56 [build] Building static entrypoints...
+10:00:57 [vite] ✓ built in 170ms
+10:00:57 [vite] ✓ built in 26ms
+10:00:57 [build] Rearranging server assets...
+
+ generating static routes 
+10:00:57   ├─ /404.html (+9ms) 
+10:00:57   ├─ /robots.txt (+1ms) 
+10:00:57   ├─ /sitemap.xml (+2ms) 
+10:00:57   ├─ /privacy/index.html (+2ms) 
+10:00:57   ├─ /consent/index.html (+2ms) 
+10:00:57   ├─ /terms/index.html (+1ms) 
+10:00:57   ├─ /index.html (+4ms) 
+10:00:57 ✓ Completed in 36ms.
+
+10:00:57 [build] ✓ Completed in 268ms.
+10:00:57 [build] 5 page(s) built in 354ms
+10:00:57 [build] Complete!
