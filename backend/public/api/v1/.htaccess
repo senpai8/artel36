@@ -1,0 +1,4 @@
+Options -Indexes -MultiViews
+DirectoryIndex disabled
+RewriteEngine On
+RewriteRule ^(?:health|leads)$ index.php [END]

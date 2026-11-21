@@ -22,8 +22,11 @@ CREATE TABLE IF NOT EXISTS notification_outbox (
   last_error_code VARCHAR(40) NULL,
   created_at DATETIME(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
   sent_at DATETIME(6) NULL,
+  lease_token CHAR(32) NULL,
+  lease_until DATETIME(6) NULL,
   UNIQUE KEY uq_outbox_lead_channel (lead_id, channel),
   INDEX idx_outbox_ready (state, next_attempt_at),
+  INDEX idx_outbox_lease (state, lease_until),
   CONSTRAINT fk_outbox_lead FOREIGN KEY (lead_id) REFERENCES leads(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
@@ -35,3 +38,4 @@ CREATE TABLE IF NOT EXISTS lead_rate_limits (
   expires_at DATETIME(6) NOT NULL,
   INDEX idx_rate_expiry (expires_at)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
