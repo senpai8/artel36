@@ -1,0 +1,23 @@
+# PROPOSAL ONLY. Not loaded by Netlify from this path.
+# After architecture approval, copy to repository-root netlify.toml.
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+  # A contracts/** change outside base must rebuild the catalogue too.
+  # Exit 1 means build; intentionally do not skip based only on frontend/**.
+  ignore = "exit 1"
+
+[build.environment]
+  NODE_VERSION = "24"
+  ASTRO_TELEMETRY_DISABLED = "1"
+
+# Only a verified production domain may set PUBLIC_SITE_URL in the Netlify UI.
+# Preview URLs must not inherit production canonical/indexing.
+[context.deploy-preview.environment]
+  PUBLIC_SITE_URL = ""
+[context.branch-deploy.environment]
+  PUBLIC_SITE_URL = ""
+
+# No Functions, Netlify Forms, backend proxy or SPA catch-all.
+# Unknown paths and /api/* must keep their actual non-2xx status.
