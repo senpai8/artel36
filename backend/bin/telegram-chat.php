@@ -11,7 +11,6 @@ try {
         CURLOPT_FOLLOWLOCATION => false, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2]);
     $raw = curl_exec($curl);
     $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
-    curl_close($curl);
     $body = is_string($raw) ? json_decode($raw, true) : null;
     if ($status !== 200 || ($body['ok'] ?? false) !== true) { throw new RuntimeException(); }
     $ids = [];
