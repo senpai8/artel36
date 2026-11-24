@@ -2,8 +2,10 @@
 declare(strict_types=1);
 
 require __DIR__ . '/harness.php';
+require __DIR__ . '/telegram-curl-double.php';
+error_reporting(E_ALL);
 
-use Artel36\{Application, Config, NotificationContent, Security, Validator};
+use Artel36\{Application, Config, NotificationContent, Security, TelegramReply, Validator};
 
 $suite = new Suite();
 $validator = new Validator();
@@ -131,5 +133,40 @@ $suite->test('email escapes HTML; Telegram payload has only event UUID UTC', sta
     check(str_contains($content['html'], '&lt;script&gt;'));
     check(str_contains($content['text'], $lead['phone']));
     check(NotificationContent::telegram($lead) === $lead['id'] . ' 2026-10-28T12:00:00.123456Z');
+});
+foreach ([
+    'accepted' => [200, '{"ok":true}', true],
+    'unauthorized' => [401, '{"ok":true}', false],
+    'forbidden' => [403, '{"ok":true}', false],
+    'rate limited' => [429, '{"ok":true}', false],
+    'negative acknowledgement' => [200, '{"ok":false}', false],
+    'invalid JSON' => [200, '{', false],
+    'network/TLS failure' => [0, false, false],
+] as $label => [$status, $body, $accepted]) {
+    $suite->test('Telegram response: ' . $label, static function () use ($status, $body, $accepted): void {
+        TelegramReply::$status = $status;
+        TelegramReply::$body = $body;
+        TelegramReply::$calls = 0;
+        $error = null;
+        try {
+            TelegramReply::notifier()->send('telegram', ['id' => Security::uuid(), 'created_at' => '2026-11-24 00:00:00']);
+        } catch (RuntimeException $e) {
+            $error = $e->getMessage();
+        }
+        check($error === ($accepted ? null : 'TELEGRAM_FAILED'));
+        check(TelegramReply::$calls === 1 && TelegramReply::$handle->get() === null);
+    });
+}
+
+$suite->test('telegram-chat prints chat ID after successful getUpdates', static function (): void {
+    $process = proc_open([PHP_BINARY, '-d', 'error_reporting=-1', '-d', 'disable_functions=curl_exec,curl_getinfo',
+        '-d', 'auto_prepend_file=' . __DIR__ . '/get-updates-double.php', dirname(__DIR__) . '/bin/telegram-chat.php'],
+        [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes, null,
+        array_merge(getenv(), ['ARTEL_ENV_FILE' => __DIR__ . '/unused-test-env', 'TELEGRAM_BOT_TOKEN' => '1:fixture']));
+    $output = stream_get_contents($pipes[1]);
+    $errors = stream_get_contents($pipes[2]);
+    fclose($pipes[1]);
+    fclose($pipes[2]);
+    check(proc_close($process) === 0 && $output === '-42' . PHP_EOL && $errors === '');
 });
 $suite->finish();

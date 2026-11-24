@@ -2,8 +2,10 @@
 declare(strict_types=1);
 
 require __DIR__ . '/harness.php';
+require __DIR__ . '/telegram-curl-double.php';
+error_reporting(E_ALL);
 
-use Artel36\{Application, Config, Database, LeadRepository, Notifier, Outbox, ProductionNotifier, RateLimiter, Worker};
+use Artel36\{Application, Config, Database, LeadRepository, Notifier, Outbox, ProductionNotifier, RateLimiter, TelegramReply, Worker};
 
 $suite = new Suite();
 $database = 'artel36_test_' . bin2hex(random_bytes(6));
@@ -68,7 +70,6 @@ try {
             $reply = curl_exec($probe);
             $code = curl_getinfo($probe, CURLINFO_RESPONSE_CODE);
             $errno = curl_errno($probe);
-            curl_close($probe);
             echo json_encode(['metric' => 'http_ready', 'ms' => round((hrtime(true) - $started) / 1e6, 3), 'status' => $code, 'curl_errno' => $errno]) . "\n";
             if ($code === 200 && json_decode((string) $reply, true) === ['status' => 'ok']) { return; }
             usleep(50000);
@@ -103,7 +104,6 @@ try {
             'connect_ms' => round(curl_getinfo($curl, CURLINFO_CONNECT_TIME) * 1000, 3),
             'ttfb_ms' => round(curl_getinfo($curl, CURLINFO_STARTTRANSFER_TIME) * 1000, 3),
             'total_ms' => round(curl_getinfo($curl, CURLINFO_TOTAL_TIME) * 1000, 3)]) . "\n";
-        curl_close($curl);
         return [$status, is_string($raw) ? json_decode($raw, true) : null, $responseHeaders, $raw];
     };
     $count = static fn (string $table): int => (int) $db->query('SELECT COUNT(*) FROM ' . $table)->fetchColumn();
@@ -272,6 +272,24 @@ try {
         check($worker->run(100)['sent'] === $count('notification_outbox'));
         check((int) $db->query("SELECT COUNT(*) FROM notification_outbox WHERE state = 'sent' AND attempts = 2 AND sent_at IS NOT NULL AND last_error_code IS NULL")->fetchColumn() === $count('notification_outbox'));
         check($worker->run(100)['claimed'] === 0);
+    });
+    $suite->test('Telegram transport failure retries once and acknowledgement persists', static function () use ($db, $config): void {
+        (new LeadRepository($db))->save(sample());
+        $db->exec("DELETE FROM notification_outbox WHERE channel = 'email'");
+        $worker = new Worker(new Outbox($db, $config), TelegramReply::notifier());
+        TelegramReply::$calls = 0;
+        TelegramReply::$body = false;
+        TelegramReply::$status = 0;
+        check($worker->run(1)['deferred_or_failed'] === 1);
+        check((int) $db->query("SELECT COUNT(*) FROM notification_outbox WHERE state = 'pending'
+            AND attempts = 1 AND last_error_code = 'TELEGRAM_FAILED' AND next_attempt_at > UTC_TIMESTAMP(6)")->fetchColumn() === 1);
+        $db->exec("UPDATE notification_outbox SET next_attempt_at = UTC_TIMESTAMP(6)");
+        TelegramReply::$body = '{"ok":true}';
+        TelegramReply::$status = 200;
+        check($worker->run(1)['sent'] === 1);
+        check((int) $db->query("SELECT COUNT(*) FROM notification_outbox WHERE state = 'sent'
+            AND attempts = 2 AND sent_at IS NOT NULL AND last_error_code IS NULL")->fetchColumn() === 1);
+        check($worker->run(1)['claimed'] === 0 && TelegramReply::$calls === 2);
     });
     $suite->test('retry becoming due during batch is deferred to next run', static function () use ($db, $values): void {
         $config = new Config(array_merge($values, ['OUTBOX_BACKOFF_SECONDS' => '1']));

@@ -100,8 +100,6 @@ final class ProductionNotifier implements Notifier
             }
         } catch (\Throwable $e) {
             throw new \RuntimeException('TELEGRAM_FAILED');
-        } finally {
-            curl_close($curl);
         }
     }
 }
