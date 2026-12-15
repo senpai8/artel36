@@ -1,5 +1,7 @@
 # Public HTTP API contract v1
 
+> Область применения — сохранённый локальный PHP/MySQL-прототип. Публичная демонстрация на Netlify по ADR-0002 не вызывает эти endpoints. Семантика API v1 и JSON-схема ниже сохранены для локальных тестов.
+
 **Base URL:** same origin `/api/v1`. Все ответы JSON UTF-8; никакого CORS на произвольные домены. Производственный запрос только HTTPS.
 
 ## GET /api/v1/health

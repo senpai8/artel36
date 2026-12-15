@@ -18,13 +18,14 @@
 ## Концепция компонентов
 - Header: logo/wordmark текстом + символ «36», desktop anchors; mobile menu с кнопкой, aria-expanded, focus, Esc, закрытие после перехода.
 - Hero: 2 колонки от 900px, ниже — одна; фото справа или сверху на mobile; CTA не пересекает фото.
-- ProductCard: изображение (width/height, responsive formats, alt), вид, 2–3 характеристики, кнопка «Уточнить состав»/«Задать вопрос» прокручивает к форме и подставляет slug.
+- ProductCard: изображение (width/height, responsive formats, alt), вид, 2–3 характеристики, кнопка «Оставить отзыв» прокручивает к внешней анкете, продукт выбирается внутри. В локальном режиме slug подставляется.
 - FAQ: native details или accessible accordion; каждое действие настоящее.
-- LeadForm: name/phone, optional product/message, отдельный unchecked checkbox, ссылки на согласие и политику, loading/errors/success; no fake submit.
+- LeadForm (локальный прототип): name/phone, optional product/message, отдельный unchecked checkbox, ссылки на согласие и политику, loading/errors/success; no fake submit.
+- ExternalFeedback: iframe Яндекс Форм, резервная ссылка и переход в Telegram.
 - Footer: блоки с якорями и тремя документами; указание «учебный проект» с контрастом.
 
 ## Motion
-Появление текста при скролле 150–350 ms, небольшая трансформация карточки при hover, отсутствие layout shift. Без fullscreen WebGL. CSS @media(prefers-reduced-motion: reduce) отключает декоративную анимацию. Не делать навигацию зависимой от JS. Контраст текста минимум WCAG AA, тестировать расчетным анализатором.
+Появление текста при скролле 150–350 ms, без масштабирования фотографии при hover, чтобы не ухудшать резкость, отсутствие layout shift. Без fullscreen WebGL. CSS @media(prefers-reduced-motion: reduce) отключает декоративную анимацию. Не делать навигацию зависимой от JS. Контраст текста минимум WCAG AA, тестировать расчетным анализатором.
 
 ## Критерии приемки
 Скриншоты ширин 320, 375, 768, 1024, 1440; доступная клавиатурная навигация; мобильное меню; CTA и форма, отсутствие фальшивых действий. Фото из docs/CONTENT_AND_MEDIA.md создаются отдельно, не подменять чужими товарными знаками.

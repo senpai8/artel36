@@ -55,3 +55,25 @@ test("legal pages, 404 and preview-safe discovery files exist", () => {
   assert.doesNotMatch(read("../dist/sitemap.xml"), /localhost|example\.com/);
   assert.doesNotMatch(html, /<link rel="canonical"/);
 });
+
+test("catalog includes responsive WebP candidates and original fallbacks", () => {
+  for (const product of products) {
+    const tag = [...html.matchAll(/<img\b[^>]*>/g)].map(match => match[0])
+      .find(tag => tag.includes(`src="${product.image}"`));
+    assert.ok(tag, product.slug);
+    assert.ok(tag.includes('sizes="'), product.slug);
+    assert.match(tag, /loading="lazy"/);
+    const candidates = tag.match(/srcset="([^"]+)"/)[1].split(", ");
+    const originalWidth = ["doktor-arteli", "okhotnichi-nochi"].includes(product.slug) ? 960 : 1122;
+    assert.deepEqual(candidates, [
+      ...[320, 480, 640].map(width => `/images/products/responsive/${product.slug}-${width}.webp ${width}w`),
+      `${product.image} ${originalWidth}w`,
+    ]);
+    for (const candidate of candidates) {
+      const file = candidate.split(" ")[0];
+      const data = readFileSync(path.join(import.meta.dirname, "../dist", file));
+      assert.equal(data.toString("ascii", 0, 4), "RIFF", file);
+      assert.equal(data.toString("ascii", 8, 12), "WEBP", file);
+    }
+  }
+});

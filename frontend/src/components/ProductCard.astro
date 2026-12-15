@@ -3,10 +3,19 @@ import type { Product } from '../lib/catalog';
 interface Props { product: Product; index: number; external: boolean }
 const {product, index, external} = Astro.props;
 const isPlaceholder = product.artwork.endsWith('.svg');
+const compactOriginal = ['doktor-arteli', 'okhotnichi-nochi'].includes(product.slug);
+const width = isPlaceholder ? 480 : compactOriginal ? 960 : 1122;
+const height = isPlaceholder ? 560 : compactOriginal ? 1200 : 1402;
+// Match the catalog grid breakpoints, including the single column below 361px.
+const sizes = '(max-width: 360px) calc(100vw - 40px), (max-width: 680px) calc(50vw - 28px), (max-width: 960px) calc(50vw - 44px), (max-width: 1200px) calc(25vw - 39px), (max-width: 1344px) calc(25vw - 42px), 294px';
+const srcset = isPlaceholder ? undefined : [
+  ...[320, 480, 640].map(w => `/images/products/responsive/${product.slug}-${w}.webp ${w}w`),
+  `${product.artwork} ${width}w`,
+].join(', ');
 ---
 <article class="product-card reveal" id={product.slug}>
   <div class="product-art">
-    <img src={product.artwork} alt={isPlaceholder ? `Условная иллюстрация-заглушка: ${product.name}` : product.alt} width={isPlaceholder ? 480 : ["doktor-arteli", "okhotnichi-nochi"].includes(product.slug) ? 960 : 1122} height={isPlaceholder ? 560 : ["doktor-arteli", "okhotnichi-nochi"].includes(product.slug) ? 1200 : 1402} loading="lazy" decoding="async" />
+    <img src={product.artwork} alt={isPlaceholder ? `Условная иллюстрация-заглушка: ${product.name}` : product.alt} width={width} height={height} srcset={srcset} sizes={isPlaceholder ? undefined : sizes} loading="lazy" decoding="async" />
     <span class="product-index" aria-hidden="true">{String(index + 1).padStart(2, '0')} / 08</span>
     {isPlaceholder && <span class="art-label">Эскиз продукта</span>}
   </div>

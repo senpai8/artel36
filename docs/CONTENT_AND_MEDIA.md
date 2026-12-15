@@ -1,6 +1,6 @@
 # Контент и точные промпты для AI-фотографий
 
-Все изображения новые и сгенерированные, без чужих логотипов или ложных маркировок. Упаковки не изображать с текстом, гербами или знаками ГОСТ. Один общий визуальный язык. После получения файлов: ручной выбор, webp/avif оптимизация, alt и лицензии используемого инструмента. **Генерация сейчас ещё не выполнена.**
+Все изображения новые и сгенерированные, без чужих логотипов или ложных маркировок. Упаковки не изображать с текстом, гербами или знаками ГОСТ. Один общий визуальный язык. После получения файлов: ручной выбор, webp/avif оптимизация, alt и лицензии используемого инструмента. Генерация выполнена, все восемь карточек, hero и OG опубликованы. Исходные WebP зафиксированы в frontend/qa/MEDIA_SHA256.json.
 
 ## Общий prompt prefix (EN)
 Photorealistic premium editorial food photography for an original fictional Russian artisanal charcuterie brand "ARTEL 36". Single authentic sausage product as the hero subject, rich natural food textures, warm soft side lighting, dark forest-green linen, aged oak board, subtle copper cutlery, creamy neutral highlights, carefully styled appetizing still life, shallow depth of field with crisp food detail, elegant restrained minimalism, no people, no brand labels, no typography, no watermark, no certifications, no fake product packaging, no trademark, commercial studio image, 3:2 landscape, realistic proportions. Avoid oversaturated red, plastic textures, blood and raw meat.
@@ -20,3 +20,9 @@ Wide premium campaign still-life of a rustic wooden cutting board with a tastefu
 
 ## Файлы и постобработка
 frontend/public/images/hero.webp; products/{slug}.webp; optional hero-small.webp and og-artel36.webp. Не коммитить бездумно 8 исходников по 10 MB. Для карточек цель около 80–200KB webp при приемлемой четкости, hero <350 KB, проверить настоящие размеры. Указывать alt по содержанию без «настоящая сертифицированная» и без «фото реальной продукции» — это иллюстрации вымышленных товаров. Не генерировать людей-производителей, чтобы не создавать ложное подтверждение существования фабрики.
+
+## Адаптивные фотографии каталога
+
+Оригиналы 960×1200 (две позиции) и 1122×1402 (шесть позиций) остаются без изменений. Подготовлены по три размера 320×400, 480×600 и 640×800 для каждой позиции. В frontend/public/images/products/responsive/ лежат готовые WebP; srcset и sizes учитывают ширину колонки и DPR. Уменьшение Lanczos с умеренной резкостью и WebP quality 94 помогает сохранить мелкие фактуры на маленьких карточках. На hover изображение больше не увеличивается. Ленивая загрузка, alt и 4:5 сохранены. Нет апскейла оригинала: если нужны более крупные подлинные детали, требуется исходник большего разрешения.
+
+Для воспроизведения вариантов из того же источника с ImageMagick 7 запустить из frontend `bash scripts/generate-product-images.sh`. Netlify ничего не генерирует дополнительно. Вручную и в тестах проверить сценарии DPR 1/2/3. Старые контрольные суммы оригиналов не изменяются.
