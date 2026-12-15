@@ -70,6 +70,8 @@ test("public hostname keeps gate closed even on scripted submit; no Forms reques
     }
   });
   expect((await page.goto(publicOrigin + "/"))?.status()).toBe(200);
+  await expect(page.locator("#lead-form")).toBeHidden();
+  await expect(page.locator("iframe")).toHaveCount(0);
   // A prevented synthetic event confirms that the real handler has initialized.
   // dispatchEvent does not invoke form.submit() or send a native navigation.
   await expect.poll(() => page.locator("#lead-form").evaluate(form =>
@@ -78,8 +80,8 @@ test("public hostname keeps gate closed even on scripted submit; no Forms reques
   for (const selector of ["#name", "#phone", "#message", "#consent", ".submit-button"])
     await expect(page.locator(selector)).toBeDisabled();
   await expect(page.locator("#consent")).not.toBeChecked();
-  await expect(page.locator('#lead-form label[for="consent"] a[href="/privacy/"]')).toBeVisible();
-  await expect(page.locator('#lead-form label[for="consent"] a[href="/consent/"]')).toBeVisible();
+  await expect(page.locator('#feedback-closed a[href="/privacy/"]')).toBeVisible();
+  await expect(page.locator('#feedback-closed a[href="/consent/"]')).toBeVisible();
   await expect(page.locator("#form-status")).toContainText("Публичная отправка закрыта");
   expect(await page.locator("#lead-form").evaluate(form => {
     const consent = form.querySelector<HTMLInputElement>("#consent")!;

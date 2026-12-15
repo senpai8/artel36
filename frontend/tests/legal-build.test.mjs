@@ -31,8 +31,8 @@ test("built legal documents have unique sections, working TOC and draft SEO", as
       assert.equal($('meta[property="og:description"]').content, $('meta[name="description"]').content);
       assert.match($('meta[property="og:image"]').content, /\/images\/og-artel36\.webp$/);
       assert.match($(".legal-alert").textContent, /Публичная отправка закрыта/);
-      assert.equal($(".legal-meta time").getAttribute("datetime"), "2026-11-24");
-      assert.match($(".legal-meta").textContent, /draft-2026-11-24/);
+      assert.equal($(".legal-meta time").getAttribute("datetime"), "2026-12-15");
+      assert.match($(".legal-meta").textContent, /draft-2026-12-15/);
       assert.ok(doc.querySelectorAll(".legal-pending").length > 0);
       const sections = [...doc.querySelectorAll(".legal-body > section")];
       const links = [...doc.querySelectorAll(".legal-toc a")];

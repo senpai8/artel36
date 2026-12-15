@@ -1,0 +1,50 @@
+---
+interface Props { feedback: { form: string; embed: string; bot: string } }
+const { feedback } = Astro.props;
+---
+<section id="contact" class="contact section" aria-labelledby="feedback-title" tabindex="-1">
+  <div class="container contact-grid">
+    <div class="contact-copy">
+      <p class="eyebrow">05 / Начнём с разговора</p>
+      <h2 id="feedback-title">Хороший вопрос —<br/><em>начало знакомства.</em></h2>
+      <p>Какая позиция из коллекции вам запомнилась? Выберите товар в Яндекс Форме и отметьте подходящий вариант ответа.</p>
+      <a class="button button-wine" href={feedback.bot} target="_blank" rel="noopener noreferrer">Открыть Telegram-бота <span aria-hidden="true">↗</span></a>
+      <p class="bot-note">Ссылка откроет Telegram. Ответы формы в чат не передаются.</p>
+      <div class="contact-note">
+        <span aria-hidden="true">↗</span>
+        <div>
+          <p>Для учебного опроса достаточно готовых вариантов. Не указывайте личные данные. Ответы хранятся в Яндекс Формах, уведомления могут приходить владельцу по почте.</p>
+          <nav aria-label="Обработка данных">
+            <a href="/privacy/">Политика обработки персональных данных</a>
+            <a href="/consent/">Согласие на обработку данных</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="survey">
+      <p id="form-help">Если форма не загрузилась или её неудобно заполнять, воспользуйтесь прямой ссылкой.</p>
+      <a class="text-link" href={feedback.form} target="_blank" rel="noopener noreferrer">Открыть форму в новой вкладке <span aria-hidden="true">↗</span></a>
+      <iframe src={feedback.embed} title="Яндекс Форма — отзыв о коллекции АРТЕЛЬ 36"
+        aria-describedby="form-help" name={`ya-form-${feedback.form.split("/").at(-1)}`}
+        width="100%" height="780" loading="lazy" referrerpolicy="no-referrer"></iframe>
+    </div>
+  </div>
+</section>
+<style>
+  .contact-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 100px); }
+  .contact-copy .button { margin-top: 32px; max-width: 100%; }
+  .contact-copy > p.bot-note { margin-top: 12px; font-size: .82rem; }
+  .contact-note { margin-top: 28px; }
+  .contact-note p, .survey p { font-size: .92rem; color: var(--graphite); }
+  nav { display: grid; justify-items: start; gap: 8px; margin-top: 16px; }
+  nav a { font-size: .88rem; color: var(--wine); padding-block: 4px; }
+  .survey { min-width: 0; }
+  .survey .text-link { margin: 8px 0 20px; white-space: normal; max-width: 100%; }
+  iframe { display: block; width: 100%; border: 1px solid var(--line); background: var(--paper); }
+  @media (max-width: 800px) {
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+    iframe { height: 850px; }
+    .contact-copy h2 { overflow-wrap: anywhere; }
+  }
+  @media print { iframe { display: none; } }
+</style>

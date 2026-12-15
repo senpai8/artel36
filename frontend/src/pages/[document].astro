@@ -15,12 +15,12 @@ const document = legalDocuments[type];
     <h1>{document.title}</h1>
     <p class="legal-intro">Учебный некоммерческий проект. Материалы ожидают юридического согласования.</p>
     <dl class="legal-meta">
-      <div><dt>Дата подготовки</dt><dd><time datetime={legalDate}>24.11.2026</time></dd></div>
+      <div><dt>Дата подготовки</dt><dd><time datetime={legalDate}>15.12.2026</time></dd></div>
       <div><dt>Редакция черновика</dt><dd>{legalRevision}</dd></div>
       <div><dt>Вступление в силу</dt><dd>Не назначено</dd></div>
     </dl>
     <aside class="legal-alert" aria-label="Статус документа">
-      <strong>Публичная отправка закрыта.</strong>
+      <strong>Публичная отправка закрыта для персональных данных.</strong>
       <p>Оператор, рабочие контакты и сроки хранения не предоставлены. Отмеченные ниже сведения необходимо заполнить до согласования. Не вводите реальные персональные данные.</p>
     </aside>
     <nav class="legal-toc" aria-label="Оглавление документа">
@@ -40,6 +40,6 @@ const document = legalDocuments[type];
     <nav class="legal-related" aria-label="Другие документы">
       {Object.entries(legalDocuments).filter(([key]) => key !== type).map(([key, item]) => <a href={`/${key}/`}>{item.title}</a>)}
     </nav>
-    <a class="text-link legal-back" href="/#contact">Вернуться к форме <span aria-hidden="true">↗</span></a>
+    <a class="text-link legal-back" href="/#contact">К обратной связи <span aria-hidden="true">↗</span></a>
   </main>
 </Layout>

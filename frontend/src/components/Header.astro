@@ -1,4 +1,5 @@
 ---
+import { feedback } from '../lib/public-feedback';
 const links = [['about', 'О мастерской'], ['catalog', 'Ассортимент'], ['approach', 'Подход'], ['faq', 'Вопросы'], ['contact', 'Связаться']];
 ---
 <a class="skip-link" href="#main">Перейти к содержимому</a>
@@ -12,7 +13,7 @@ const links = [['about', 'О мастерской'], ['catalog', 'Ассорти
     <nav id="navigation" aria-label="Основная навигация">
       {links.map(([id, label]) => <a href={`/#${id}`}>{label}</a>)}
     </nav>
-    <a class="header-cta" href="/#contact">Задать вопрос <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="/#contact">{feedback ? "Оставить отзыв" : "Задать вопрос"} <span aria-hidden="true">↗</span></a>
   </div>
 </header>
 <script src="../scripts/navigation.ts"></script>

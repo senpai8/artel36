@@ -3,8 +3,13 @@ import { products } from '../lib/catalog';
 ---
 <section id="contact" class="contact section">
   <div class="container contact-grid">
-    <div class="contact-copy reveal"><p class="eyebrow">05 / Начнём с разговора</p><h2>Хороший вопрос —<br/><em>начало знакомства.</em></h2><p>Выберите позицию из каталога или расскажите, что вам интересно в нашей концепции.</p><div class="contact-note"><span aria-hidden="true">↗</span><p>Сейчас форма доступна только для локальных тестов. Не вводите реальные имя, телефон или другие персональные данные.</p></div></div>
-    <form id="lead-form" class="lead-form" aria-describedby="form-notice" novalidate>
+    <div class="contact-copy reveal"><p class="eyebrow">05 / Начнём с разговора</p><h2>Хороший вопрос —<br/><em>начало знакомства.</em></h2><p>Учебная коллекция открыта для знакомства. Продажи и заказы не предусмотрены.</p><div class="contact-note" id="local-only" hidden><span aria-hidden="true">↗</span><p>Сейчас форма доступна только для локальных тестов. Не вводите реальные имя, телефон или другие персональные данные.</p></div></div>
+    <div id="feedback-closed" tabindex="-1">
+      <p>Публичная отправка закрыта. Каталог доступен без заполнения формы.</p>
+      <p><a href="/privacy/">Политика обработки персональных данных</a></p>
+      <p><a href="/consent/">Согласие на обработку данных</a></p>
+    </div>
+    <form hidden id="lead-form" class="lead-form" aria-describedby="form-notice" novalidate>
       <p id="form-notice" class="form-notice">Тестовая обратная связь · без заказов и оплаты</p>
       <fieldset id="lead-fields">
         <legend class="sr-only">Ваш вопрос мастерской</legend>
@@ -22,3 +27,9 @@ import { products } from '../lib/catalog';
   </div>
 </section>
 <script src="../scripts/lead-form.ts"></script>
+
+<style>
+  #local-only[hidden], #lead-form[hidden] { display: none; }
+  #feedback-closed { border-top: 1px solid var(--wine); padding-top: 24px; }
+  #feedback-closed p + p { margin-top: 16px; color: var(--wine); }
+</style>
