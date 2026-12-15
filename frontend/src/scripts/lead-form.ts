@@ -23,6 +23,10 @@ if (form) {
       });
   };
   setDisabled(!local);
+  form.hidden = !local;
+  const closed = document.querySelector<HTMLElement>("#feedback-closed")!;
+  closed.hidden = local;
+  document.querySelector<HTMLElement>("#local-only")!.hidden = !local;
   if (local)
     status.textContent =
       "Локальный тестовый режим. Используйте только вымышленные данные.";
@@ -46,7 +50,7 @@ if (form) {
             : "smooth",
         });
         history.replaceState(null, "", "#contact");
-        (local ? product : status).focus({ preventScroll: true });
+        (local ? product : closed).focus({ preventScroll: true });
       }),
     );
   const showErrors = (errors: Record<string, string>) => {

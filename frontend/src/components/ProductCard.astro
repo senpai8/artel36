@@ -1,7 +1,7 @@
 ---
 import type { Product } from '../lib/catalog';
-interface Props { product: Product; index: number }
-const {product, index} = Astro.props;
+interface Props { product: Product; index: number; external: boolean }
+const {product, index, external} = Astro.props;
 const isPlaceholder = product.artwork.endsWith('.svg');
 ---
 <article class="product-card reveal" id={product.slug}>
@@ -13,6 +13,6 @@ const isPlaceholder = product.artwork.endsWith('.svg');
   <div class="product-body"><p class="eyebrow">{product.category}</p><h3>{product.name}</h3><p class="tagline">{product.tagline}</p>
     <p class="flavor"><span>Характер вкуса</span>{product.flavor}</p>
     <details class="ingredients"><summary>Условный состав <span aria-hidden="true">+</span></summary><p>{product.ingredients}</p></details>
-    <a class="product-link" href={`/?product=${product.slug}#contact`} data-product={product.slug} aria-label={`Задать вопрос: ${product.name}`}>Задать вопрос <span aria-hidden="true">↗</span></a>
+    <a class="product-link" href={external ? "#contact" : `/?product=${product.slug}#contact`} data-product={product.slug} aria-label={`${external ? "Оставить отзыв" : "Задать вопрос"}: ${product.name}`}>{external ? "Оставить отзыв" : "Задать вопрос"} <span aria-hidden="true">↗</span></a>
   </div>
 </article>

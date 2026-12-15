@@ -64,16 +64,39 @@ test("all cards transfer their exact slug and consent is unchecked", async ({
     // Finish the previous CTA's real smooth scroll before scrolling back to a card.
     // Keep normal motion and Playwright's stable/receives-events click checks.
     await test.step(`finish contact scroll for ${p.slug}`, async () => {
-      await expect.poll(() => page.evaluate(() => {
-        const root = document.documentElement;
-        const contact = document.querySelector("#contact")!;
-        const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
-        const target = Math.min(
-          contact.getBoundingClientRect().top + scrollY - padding,
-          root.scrollHeight - innerHeight,
-        );
-        return Math.abs(scrollY - Math.max(0, target));
-      })).toBeLessThanOrEqual(1);
+      // Keep the existing geometry assertion and 5 s budget. Capture enough data
+      // to distinguish an unfinished animation from viewport/layout drift in QA.
+      const samples: unknown[] = [];
+      try {
+        await expect.poll(async () => {
+          const sample = await page.evaluate(() => {
+            const root = document.documentElement;
+            const contact = document.querySelector("#contact")!;
+            const padding = parseFloat(getComputedStyle(root).scrollPaddingTop) || 0;
+            const top = contact.getBoundingClientRect().top;
+            const target = Math.min(top + scrollY - padding, root.scrollHeight - innerHeight);
+            return {
+              elapsed: performance.now(), scrollY, contactTop: top, padding, target,
+              error: Math.abs(scrollY - Math.max(0, target)),
+              scrollHeight: root.scrollHeight, clientHeight: root.clientHeight, innerHeight,
+              visualViewport: window.visualViewport ? {
+                height: window.visualViewport.height, offsetTop: window.visualViewport.offsetTop,
+                scale: window.visualViewport.scale,
+              } : null,
+              activeId: document.activeElement?.id,
+              motion: matchMedia("(prefers-reduced-motion: reduce)").matches ? "reduce" : "normal",
+            };
+          });
+          samples.push(sample);
+          return sample.error;
+        }).toBeLessThanOrEqual(1);
+      } catch (error) {
+        await test.info().attach(`contact-scroll-${p.slug}`, {
+          body: JSON.stringify({ slug: p.slug, samples }, null, 2),
+          contentType: "application/json",
+        });
+        throw error;
+      }
     });
   }
 });

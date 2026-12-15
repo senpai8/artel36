@@ -1,0 +1,36 @@
+/* Scoped document layout: the approved landing styles and media stay unchanged. */
+.legal.legal-document { max-width: 880px; }
+.legal.legal-document .legal-back { margin: 0 0 32px; }
+.legal-meta { display: flex; flex-wrap: wrap; gap: 16px 32px; margin: 24px 0; }
+.legal-meta div { min-width: 0; }
+.legal-meta dt { color: var(--muted); font-size: .8rem; }
+.legal-meta dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+.legal-alert p { margin: 8px 0 0; }
+.legal-toc { padding: 24px; border: 1px solid var(--line); }
+.legal-toc h2 { margin-top: 0; }
+.legal-toc ol { margin: 0; padding-left: 1.5rem; }
+.legal-toc a, .legal-related a { display: inline-block; padding-block: 8px; }
+.legal-body { max-width: 72ch; }
+.legal-body h2 { overflow-wrap: anywhere; }
+.legal-body h2:focus { outline: 2px solid var(--wine); outline-offset: 6px; }
+.legal-pending { padding: 16px 20px; border-left: 3px solid var(--wine); background: var(--paper); }
+.legal-pending p { margin-bottom: 8px; }
+.legal-pending ul { margin: 0; padding-left: 1.25rem; }
+.legal-related { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-block: 32px; padding-top: 24px; border-top: 1px solid var(--line); }
+@media (max-width: 680px) {
+  .legal.legal-document h1 { font-size: clamp(2rem, 7.5vw, 2.5rem); }
+  .legal-toc { padding: 18px; }
+  .legal-meta { flex-direction: column; }
+}
+@media print {
+  .legal.legal-document { width: 100%; max-width: none; padding: 0; color: #000; background: #fff; font-size: 11pt; }
+  .legal.legal-document .legal-back, .legal-toc, .legal-related { display: none; }
+  .legal.legal-document h1 { font-size: 24pt; }
+  .legal.legal-document h2 { font-size: 16pt; break-after: avoid; page-break-after: avoid; }
+  .legal.legal-document p, .legal.legal-document li { orphans: 3; widows: 3; }
+  .legal-meta { display: block; }
+  .legal-meta div { break-inside: avoid; margin-bottom: 8pt; }
+  .legal-alert, .legal-pending { background: transparent; border: 1px solid #555; color: #000; }
+  .legal-body { max-width: none; }
+  .legal.legal-document h2:focus { outline: none; }
+}

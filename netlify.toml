@@ -1,0 +1,23 @@
+[build]
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+  # Rebuild even when only the shared catalog outside base changes.
+  ignore = "exit 1"
+
+[build.environment]
+  NODE_VERSION = "24"
+  ASTRO_TELEMETRY_DISABLED = "1"
+
+[context.deploy-preview.environment]
+  PUBLIC_SITE_URL = ""
+  PUBLIC_FEEDBACK_MODE = "disabled"
+
+[context.branch-deploy.environment]
+  PUBLIC_SITE_URL = ""
+  PUBLIC_FEEDBACK_MODE = "disabled"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "frame-src https://forms.yandex.ru https://cloud.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'"
